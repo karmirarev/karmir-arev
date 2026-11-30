@@ -145,20 +145,44 @@
       grid-template-columns: 1fr;
     }
     .shots.byob {
-      grid-template-columns: calc((100% - 26px) / 2.3593) 1fr;
+      grid-template-columns: 1fr calc((100% - 26px) / 2.3593);
     }
     .shots.market {
       grid-template-columns: 0.7641fr 0.75fr 0.75fr;
     }
     .shots.byob .me {
-      grid-column: 2;
+      grid-column: 1;
       grid-row: 1 / span 3;
+    }
+    .shots.bazaar {
+      grid-template-columns: 1fr 0.75fr;
+    }
+    .stack {
+      position: relative;
+      aspect-ratio: 1;
+    }
+    .shots .stack img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 57%;
+      box-shadow: 4px 4px 0 var(--lilac);
+      visibility: hidden;
+    }
+    .shots .stack img.wide {
+      width: 80%;
     }
     .shots img, .shots video {
       cursor: pointer;
     }
     .shots img:hover, .shots video:hover {
       outline: 2px solid var(--green);
+    }
+    .shots.bazaar img {
+      cursor: auto;
+    }
+    .shots.bazaar img:hover {
+      outline: 0;
     }
     .story {
       box-sizing: border-box;
@@ -442,6 +466,19 @@
         </div>
       </div>
       <div class="event">
+        <div class="shots bazaar">
+          <div class="stack">
+            <img src="./thumbs/postcard-6.webp" width="560" height="789" alt="postcard">
+            <img src="./thumbs/postcard-5.webp" width="560" height="789" alt="postcard">
+            <img src="./thumbs/postcard-2.webp" width="560" height="789" alt="postcard">
+            <img src="./thumbs/postcard-3.webp" width="560" height="789" alt="postcard">
+            <img class="wide" src="./thumbs/postcard-1.webp" width="560" height="397" alt="postcard">
+            <img src="./thumbs/postcard-4.webp" width="560" height="789" alt="postcard">
+          </div>
+          <img src="./thumbs/events/woods-bazaar.webp" width="560" height="747" alt="woods x rambalkoshe christmas bazaar poster">
+        </div>
+      </div>
+      <div class="event">
         <div class="shots byob">
           <img class="shot" src="./thumbs/events/1.webp" data-full="./events-markets-exhibits/1.gif" width="560" height="315" alt="">
           <img class="shot" src="./thumbs/events/2.webp" data-full="./events-markets-exhibits/2.gif" width="560" height="315" alt="">
@@ -499,6 +536,11 @@
         <p class="when">nov 7, 2026</p>
         <p class="page-title">rea festival x hosq.co</p>
         <p>worked on a game along with friends for rea festival's opening night. the goal was to interact with the space, so i thought making a <a href="/projects/other/train-game/">small video game</a> would be the best idea. since there was a huge blank wall with a train prop under it, i decided i could incorporate the train into a video game, and eventually made it about a character who is sitting on the train and controlling her zeppelin to pass through obstacles to join a group of hot air balloons. don't even ask.</p>
+      </div>
+      <div class="story">
+        <p class="when">dec 27-28, 2025</p>
+        <p class="page-title">woods x rambalkoshe bazaar</p>
+        <p>took part in the bazaar organized at the workplace that i work as an anticheat security qa engineer at, very funny.</p>
       </div>
       <div class="story">
         <p class="when">nov 7, 2025</p>
@@ -575,6 +617,7 @@
     });
     alignEvents();
     if (window.zineFold) window.zineFold();
+    document.querySelectorAll('#content .stack').forEach(stackCards);
     document.querySelectorAll('#content model-viewer').forEach(mv => {
       const note = mv.parentNode.querySelector('.model-loading'), bar = note.querySelector('i');
       mv.addEventListener('progress', e => { bar.style.width = (e.detail.totalProgress * 100) + '%'; });
@@ -594,6 +637,32 @@
     });
     lightboxItems = section === 'drawings' ? items : [];
     lightboxArrows.forEach(a => { a.hidden = !lightboxItems.length; });
+  }
+
+  function stackCards(box) {
+    const cards = [...box.children];
+    const n = cards.length;
+    const poses = [[-4, -3, 2], [3, 4, -1], [-2, -2, -3], [5, 2, 3], [-3, -4, 0], [2, 3, -2]];
+    const frames = [n, n, n, n];
+    for (let i = n - 1; i >= 1; i--) frames.push(i);
+    frames.push(1);
+    for (let i = 2; i < n; i++) frames.push(i);
+    function draw(count) {
+      cards.forEach((c, i) => {
+        const [r, x, y] = poses[i % poses.length];
+        c.style.visibility = i < count ? 'visible' : 'hidden';
+        c.style.transform = `translate(-50%, -50%) translate(${x}%, ${y}%) rotate(${r}deg)`;
+      });
+    }
+    draw(frames[0]);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let at = 0;
+    (function tick() {
+      if (!box.isConnected) return;
+      at = (at + 1) % frames.length;
+      draw(frames[at]);
+      setTimeout(tick, 300);
+    })();
   }
 
   function openLightbox(el) {
