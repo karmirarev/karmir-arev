@@ -6,13 +6,13 @@
         { label: 'rockbite games', href: '/projects/#rockbite' },
         { label: 'kami hovani', href: '/projects/#kami-hovani' },
         { label: 'pingala', href: '/projects/#pingala' },
+        { label: 'train game', href: '/projects/#train-game' },
         { label: 'bebe heist', href: '/projects/#bebe-heist' },
         { label: 'disco market', href: '/projects/#disco-market' }
       ]},
       { label: 'other', href: '/projects/#other', children: [
         { label: 'mini me and u', href: '/projects/other/mini-me-and-you/' },
-        { label: 'craft mall', href: '/projects/other/craft-mall/' },
-        { label: 'train game', href: '/projects/other/train-game/' }
+        { label: 'craft mall', href: '/projects/other/craft-mall/' }
       ]}
     ]},
     { label: 'arts-and-crafts', href: '/arts-and-crafts/', color: 'lime', children: [

@@ -1,7 +1,7 @@
 import os, re, shutil, subprocess, time
 
 SRC = os.path.expanduser('~/Projects/train-game/WebPrototype')
-DST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'projects', 'other', 'train-game', 'game')
+DST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'projects', 'games', 'train-game', 'game')
 BIG = 300_000
 
 html = open(f'{SRC}/index.html').read()

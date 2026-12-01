@@ -468,10 +468,10 @@ All of it is in its `index.html`, no images.
 
 ## Train game
 
-`/projects/other/train-game/` plays marita's train game (the web version of her Unity
+`/projects/games/train-game/` plays marita's train game (the web version of her Unity
 project, source `~/Projects/train-game/WebPrototype/`) in an iframe from `game/`. Laid out
 like craft mall: no left box or menu, a top panel (back pill, title, controls hint, sun/moon)
-and the game in a 16:9 box. Card in `OTHER`, creature `TOYS['train-game']` (Life spaceships).
+and the game in a 16:9 box. It is a personal project in `GAMES` (moved from `OTHER` dec 2026): its game page `/projects/#train-game` has a "play in browser" button to this page (no `embed`, the player box is portrait and the game is 16:9). Creature `TOYS['train-game']` (Life spaceships).
 Never edit `game/` by hand. When she updates the game, run `python3 tools/train-game.py`:
 it rebuilds `game/` from her folder (index.html, the art in her `ART` map, `sfx/`, and root
 files, `art/` files like `lvl2-video.mp4` and `art/` folders like `dragon/` the page names), turns art over 300KB into webp q90 and rewrites `ART` to match
