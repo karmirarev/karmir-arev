@@ -2,29 +2,29 @@
   var NAV = [
     { label: 'home', href: '/', color: 'green', strong: true },
     { label: 'projects', href: '/projects/', color: 'lilac', children: [
-      { label: 'games', href: '/projects/#games', children: [
-        { label: 'rockbite games', href: '/projects/#rockbite' },
-        { label: 'elden ring level design study', href: '/projects/#elden-ring-study' },
-        { label: 'kami hovani', href: '/projects/#kami-hovani' },
-        { label: 'pingala', href: '/projects/#pingala' },
-        { label: 'train game', href: '/projects/#train-game' },
-        { label: 'bebe heist', href: '/projects/#bebe-heist' },
-        { label: 'disco market', href: '/projects/#disco-market' }
+      { label: 'games', href: '/projects/games/', children: [
+        { label: 'rockbite games', href: '/projects/rockbite/' },
+        { label: 'elden ring level design study', href: '/projects/elden-ring-study/' },
+        { label: 'kami hovani', href: '/projects/kami-hovani/' },
+        { label: 'pingala', href: '/projects/pingala/' },
+        { label: 'train game', href: '/projects/train-game/' },
+        { label: 'bebe heist', href: '/projects/bebe-heist/' },
+        { label: 'disco market', href: '/projects/disco-market/' }
       ]},
-      { label: 'other', href: '/projects/#other', children: [
+      { label: 'other', href: '/projects/other/', children: [
         { label: 'mini me and u', href: '/projects/other/mini-me-and-you/' },
         { label: 'craft mall', href: '/projects/other/craft-mall/' }
       ]}
     ]},
     { label: 'arts-and-crafts', href: '/arts-and-crafts/', color: 'lime', children: [
-      { label: 'drawings', href: '/arts-and-crafts/#drawings' },
-      { label: 'clay', href: '/arts-and-crafts/#clay' },
-      { label: 'papercraft', href: '/arts-and-crafts/#papercraft' },
-      { label: '3d-model-painting', href: '/arts-and-crafts/#3d-model-painting' },
-      { label: 'events-markets-exhibits', href: '/arts-and-crafts/#events-markets-exhibits' }
+      { label: 'drawings', href: '/arts-and-crafts/drawings/' },
+      { label: 'clay', href: '/arts-and-crafts/clay/' },
+      { label: 'papercraft', href: '/arts-and-crafts/papercraft/' },
+      { label: '3d-model-painting', href: '/arts-and-crafts/3d-model-painting/' },
+      { label: 'events-markets-exhibits', href: '/arts-and-crafts/events-markets-exhibits/' }
     ]},
     { label: 'thinking-out-loud', href: '/thinking-out-loud/', color: 'lilac', children: [
-      { label: 'on-art-evolution-ai-and-consciousness', href: '/thinking-out-loud/#on-art-evolution-ai-and-consciousness', doc: true }
+      { label: 'on-art-evolution-ai-and-consciousness', href: '/thinking-out-loud/on-art-evolution-ai-and-consciousness/', doc: true }
     ]},
     { label: 'credits', href: '/credits/', color: 'lilac', noFolder: true, plus: true }
   ];
@@ -87,7 +87,7 @@
   function here() {
     var p = location.pathname;
     if (!/\/$/.test(p)) p = p.replace(/[^\/]*$/, '');
-    return p + location.hash;
+    return p;
   }
 
   function trail(items, target, path) {
@@ -145,7 +145,7 @@
 
   function render() {
     var cur = here();
-    var path = trail(NAV, cur, []) || trail(NAV, cur.split('#')[0], []) || [];
+    var path = trail(NAV, cur, []) || [];
     var current = path[path.length - 1] || null;
     menu.innerHTML = '';
 
@@ -179,9 +179,13 @@
       return '<line x1="16" x2="' + l[1] + '" y1="' + l[0] + '" y2="' + l[0] + '"/>';
     }).join('') + '</svg>';
 
+  function lastPart(href) {
+    return href.split('/').filter(Boolean).pop();
+  }
+
   function count(it) {
     if (it.children) return it.children.length;
-    var html = typeof sections !== 'undefined' && sections[it.href.split('#')[1]];
+    var html = typeof sections !== 'undefined' && sections[lastPart(it.href)];
     if (!html) return null;
     var box = document.createElement('template');
     box.innerHTML = html;
@@ -196,7 +200,7 @@
     a.className = 'file-row';
     a.href = it.href;
     a.insertAdjacentHTML('beforeend', DOC);
-    var html = typeof sections !== 'undefined' && sections[it.href.split('#')[1]];
+    var html = typeof sections !== 'undefined' && sections[lastPart(it.href)];
     var text = [];
     if (html) {
       var box = document.createElement('template');
@@ -283,6 +287,7 @@
     if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
     var url = new URL(a.href, location.href);
     if (url.origin !== location.origin) return;
+    if (window.goRoute && window.goRoute(url)) { e.preventDefault(); return; }
     if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
     e.preventDefault();
     var go = function () { location.href = url.href; go = function () {}; };
@@ -297,5 +302,5 @@
   guy.addEventListener('load', placeGuy);
   window.addEventListener('load', placeGuy);
   window.addEventListener('resize', placeGuy);
-  window.addEventListener('hashchange', function () { render(); placeGuy(); });
+  window.addEventListener('route', function () { render(); folders(); placeGuy(); });
 })();

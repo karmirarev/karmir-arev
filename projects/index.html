@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <base href="/projects/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>projects - karmirarev</title>
   <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark')document.documentElement.dataset.theme='dark'})()</script>
@@ -580,6 +581,7 @@
   <img id="lightbox-img" src="" alt="">
 </div>
 
+<script src="/route.js?v=1"></script>
 <script>
   const GAMES = [
     {
@@ -835,7 +837,7 @@
 
   function gameCard(g) {
     return `
-      <a class="game" href="#${g.key}">
+      <a class="game" href="/projects/${g.key}/">
         <span class="cover-box">
           <canvas class="cover" data-toy="${g.key}"></canvas>
           ${g.video ? `<video class="cover-pic" src="${g.video}" poster="${g.cover}" muted loop playsinline preload="none"></video>` : g.cover ? `<img class="cover-pic" src="${g.cover}" alt="" loading="lazy">` : ''}
@@ -874,7 +876,7 @@
         <div class="shots">${g.shots.map(src => `<img src="${src}" alt="${g.name}">`).join('')}</div>
       </div>` : ''}`;
     return `
-      <p class="back"><a href="#games">&lt; all games</a></p>
+      <p class="back"><a href="/projects/games/">&lt; all games</a></p>
       <div class="detail-head">
         <p class="page-title">${g.name}</p>
         <span class="tag">${g.tag}</span>
@@ -984,7 +986,7 @@
       </div>`;
     }).join('');
     return `
-      <p class="back"><a href="#games">&lt; all games</a></p>
+      <p class="back"><a href="/projects/games/">&lt; all games</a></p>
       <div class="detail-head">
         <p class="page-title">${g.name}</p>
       </div>
@@ -1088,13 +1090,11 @@
     if (window.startToys) window.startToys();
   }
 
-  function showFromHash() {
-    var key = location.hash.slice(1);
-    if (sections[key]) show(key);
-    else showLanding();
-  }
-  window.addEventListener('hashchange', showFromHash);
-  showFromHash();
+  siteRoute('/projects/', {
+    has: key => Object.hasOwn(sections, key),
+    show: show,
+    landing: showLanding
+  });
 
   var player = null;
   function stopPlayer() {
@@ -1176,7 +1176,7 @@
   }
 </script>
 
-<script src="/nav.js?v=84"></script>
+<script src="/nav.js?v=85"></script>
 <script src="/toys.js?v=34"></script>
 <script>if (window.startToys) window.startToys();</script>
 </body>

@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <base href="/projects/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>other - karmirarev</title>
+  <meta name="generator" content="tools/pages.py">
+  <meta name="description" content="projects i am working/worked on during free time">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="other">
+  <meta property="og:description" content="projects i am working/worked on during free time">
+  <meta property="og:url" content="https://xn--y9aamws5a2fcbv.xn--y9a3aq/projects/other/">
+  <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark')document.documentElement.dataset.theme='dark'})()</script>
+  <link rel="stylesheet" href="../gallery.css?v=7">
+  <link rel="stylesheet" href="../site.css?v=87">
+  <style>
+    .content {
+      position: relative;
+      overflow: clip;
+    }
+    .games {
+      margin-top: 16px;
+    }
+    .games > :first-child {
+      margin-top: 0;
+    }
+    .group-title {
+      margin: 28px 0 12px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--orange);
+    }
+    .games > .group-title:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
+    }
+    .game {
+      border: 1px solid var(--maroon);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--lilac);
+      background: var(--paper);
+      overflow: hidden;
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+    a.game:hover {
+      background: var(--lime);
+      text-decoration: none;
+    }
+    .game .cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: 1px solid var(--maroon);
+      background: var(--paper);
+    }
+    .cover-box {
+      position: relative;
+      display: block;
+      border-bottom: 1px solid var(--maroon);
+    }
+    .cover-box .cover {
+      border-bottom: 0;
+    }
+    .cover-pic {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: var(--paper);
+      visibility: hidden;
+    }
+    a.game:hover .cover-pic {
+      visibility: visible;
+    }
+    .game canvas.cover {
+      cursor: pointer;
+    }
+    .game canvas.cover.no-gl {
+      background-image: repeating-linear-gradient(45deg, transparent 0 10px, rgba(82, 34, 43, 0.12) 10px 12px);
+    }
+    .game .body {
+      padding: 10px 12px 12px;
+    }
+    .game .name {
+      color: var(--maroon);
+      font-weight: bold;
+      margin: 0 0 6px;
+    }
+    .game .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 1px 7px;
+      border: 1px solid var(--maroon);
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+    .tag {
+      background: var(--lilac);
+    }
+    .game p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .wing {
+      position: relative;
+    }
+    .back {
+      margin: 0 0 14px;
+      font-size: 13px;
+    }
+    .detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .detail-head .page-title {
+      margin: 0;
+      font-size: 22px;
+    }
+    .detail-head .tag {
+      font-size: 12px;
+      padding: 1px 7px;
+      border: 1px solid var(--maroon);
+      border-radius: 3px;
+    }
+    .hero {
+      margin: 16px 0;
+      border: 1px solid var(--maroon);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--lilac);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .hero video,
+    .hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+    }
+    .hero canvas.no-gl {
+      background-image: repeating-linear-gradient(45deg, transparent 0 10px, rgba(82, 34, 43, 0.12) 10px 12px);
+    }
+    .play-row {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      margin-top: 16px;
+    }
+    .player-col {
+      flex: 0 0 min(300px, 45%);
+    }
+    .play-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .play-text > :first-child {
+      margin-top: 0;
+    }
+    .player {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--maroon);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--lilac);
+      background: #231F20;
+      overflow: hidden;
+    }
+    .player .player-game {
+      position: absolute;
+      border: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .player.loading .player-game {
+      visibility: hidden;
+    }
+    .player-bar {
+      position: absolute;
+      left: 20%;
+      right: 20%;
+      top: 50%;
+      height: 10px;
+      border: 1px solid var(--maroon);
+      border-radius: 5px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .player.running .player-bar {
+      display: none;
+    }
+    .player-bar i {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--green);
+    }
+    .player-error {
+      position: absolute;
+      inset: auto 16px 45%;
+      margin: 0;
+      color: var(--paper);
+      text-align: center;
+      font-size: 13px;
+    }
+    @media (max-width: 700px) {
+      .play-row {
+        flex-direction: column;
+      }
+      .player-col {
+        flex: none;
+        width: min(300px, 100%);
+        margin: 0 auto;
+      }
+    }
+    .get {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+    }
+    .get a, .get span {
+      padding: 3px 12px;
+      border: 1px solid var(--maroon);
+      border-radius: 12px;
+      background: var(--paper);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .get a.main {
+      background: var(--green);
+      border-color: var(--green);
+      color: #1b1b1b;
+    }
+    .get a:hover {
+      background: var(--lime);
+      border-color: var(--maroon);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .block {
+      margin-bottom: 24px;
+    }
+    .block > :first-child {
+      margin-top: 0;
+    }
+    .block > :last-child {
+      margin-bottom: 0;
+    }
+    .block p {
+      line-height: 1.6;
+    }
+    .did {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .did li {
+      position: relative;
+      padding: 4px 0 4px 20px;
+      line-height: 1.5;
+    }
+    .did li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 9px;
+      height: 9px;
+      box-sizing: border-box;
+      border: 1px solid var(--maroon);
+      border-radius: 2px;
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .shots img {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--maroon);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .shots img:hover {
+      outline: 2px solid var(--green);
+    }
+    .work {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      border-top: 1px dashed var(--orange);
+    }
+    .work .did {
+      margin-bottom: 1em;
+    }
+    .work .detail-head {
+      margin-bottom: 12px;
+    }
+    .work .detail-head .page-title {
+      font-size: 18px;
+    }
+    .clips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .clips video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--maroon);
+      border-radius: 6px;
+    }
+    .clip-soon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 9;
+      margin: 0;
+      border: 1px dashed var(--maroon);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .map-intro {
+      margin-top: 24px;
+    }
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 520px;
+      margin-top: 16px;
+    }
+    .compare figure {
+      margin: 0;
+      min-width: 0;
+    }
+    .compare figcaption {
+      margin-bottom: 6px;
+    }
+    .compare video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--maroon);
+      border-radius: 6px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 1px 10px;
+      border: 1px solid var(--maroon);
+      border-radius: 12px;
+      background: var(--paper);
+      font-size: 13px;
+      line-height: 1.5;
+      text-decoration: none;
+    }
+    a.pill:hover {
+      background: var(--lime);
+      text-decoration: none;
+    }
+    .sub-map {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      margin-top: 20px;
+    }
+    .sub {
+      position: sticky;
+      top: 20px;
+      flex: 0 0 min(250px, 42%);
+    }
+    .sub img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .sub svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .sub polyline {
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 11;
+      stroke-dasharray: 26 18;
+    }
+    .pin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+      border: 1px solid var(--maroon);
+      border-radius: 50%;
+      background: var(--maroon);
+      color: var(--paper);
+      font-size: 10px;
+      font-weight: bold;
+      line-height: 1;
+    }
+    .sub .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+    .pin.reveal,
+    .pin.on,
+    li.on .pin {
+      background: var(--green);
+      color: #1b1b1b;
+    }
+    .pin.end {
+      background: var(--paper);
+      color: var(--maroon);
+    }
+    .beats {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+    }
+    .note-map {
+      display: grid;
+      margin-top: 20px;
+    }
+    .note-map .sub {
+      grid-area: 1 / 1;
+      align-self: start;
+      position: relative;
+      top: 0;
+      width: 100%;
+    }
+    :root[data-theme="dark"] .note-map .sub img {
+      filter: brightness(1.7);
+    }
+    .note-map .sub .pin {
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .notes {
+      position: relative;
+      display: grid;
+      grid-area: 1 / 1;
+      align-items: start;
+      margin-left: 31%;
+      padding-top: 65%;
+      pointer-events: none;
+    }
+    .note {
+      grid-area: 1 / 1;
+      visibility: hidden;
+      padding: 12px 14px;
+      border: 1px solid var(--maroon);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--lilac);
+      background: var(--paper);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .note.on {
+      visibility: visible;
+    }
+    .note b {
+      color: var(--maroon);
+    }
+    @media (max-width: 700px) {
+      .notes {
+        grid-area: 2 / 1;
+        margin: 0;
+        padding-top: 12px;
+      }
+    }
+    .beats .act {
+      margin: 18px 0 6px;
+      color: var(--maroon);
+      font-weight: bold;
+    }
+    .beats .act:first-child {
+      margin-top: 0;
+    }
+    .beats .act span {
+      color: var(--ink);
+      font-weight: normal;
+    }
+    .beats ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .beats li {
+      display: flex;
+      gap: 8px;
+      padding: 3px 4px;
+      border-radius: 6px;
+      line-height: 1.5;
+    }
+    .beats li .pin {
+      margin-top: 1px;
+    }
+    .beats li.on {
+      background: var(--lime);
+    }
+    .beats b {
+      color: var(--maroon);
+    }
+    @media (max-width: 700px) {
+      .sub-map {
+        flex-direction: column;
+      }
+      .sub {
+        position: relative;
+        top: 0;
+        flex: none;
+        width: min(200px, 60%);
+        margin: 0 auto;
+      }
+    }
+    .facts {
+      margin: 12px 0 24px;
+    }
+    .facts div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--orange);
+    }
+    .facts dt {
+      color: var(--maroon);
+    }
+    .facts dd {
+      margin: 0;
+      text-align: right;
+    }
+    .tools span {
+      display: inline-block;
+      margin: 0 6px 6px 0;
+      padding: 2px 10px;
+      border: 1px solid var(--maroon);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-layout">
+  <div class="wing only-toy" id="wing"><canvas class="wing-toy" data-toy="wing-projects"></canvas></div>
+  <div class="content" id="content">
+    <p class="page-title">projects</p>
+    <p>projects i am working/worked on during free time</p>
+    <div class="folders" data-folders="/projects/"></div>
+  </div>
+
+  <div class="menu" id="menu"></div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">x</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script src="/route.js?v=1"></script>
+<script>
+  const GAMES = [
+    {
+      key: 'rockbite',
+      name: 'rockbite games',
+      tag: 'studio',
+      cover: './covers/rockbite.webp',
+      blurb: 'level design and story work on live games at my day job.',
+      about: [],
+      work: [
+        {
+          name: 'stake killer',
+          tag: 'first-person shooter',
+          text: ['designing new levels for a whole new location in this live first-person shooter. not out yet, more soon.'],
+          links: { store: 'https://play.google.com/store/apps/details?id=com.rockbite.stakekiller' }
+        },
+        {
+          name: 'cubic quest',
+          tag: 'voxel adventure',
+          text: ['reworked the first four islands of this live voxel adventure game so they read clearly and feel good to explore:'],
+          did: [
+            'reshaped the ground and widened the roads so routes are easy to follow',
+            'rebuilt the props at the right scale and placed them with care',
+            'gave each region its own landmarks so players always know where they are'
+          ],
+          links: { store: 'https://play.google.com/store/apps/details?id=com.rockbite.cubicquest' }
+        },
+        {
+          name: 'root rush',
+          tag: 'farming runner',
+          text: ['worked on several levels and the base camp of this live farming runner game:'],
+          did: [
+            'tuned each level so players can find their way easily under time pressure, while the route still feels like a challenge',
+            'placed the base camp stations in the order players use them, so the camp follows their natural progression',
+            'added a nursery to the base camp',
+            'added lots of decorations and props to make the camp feel warm, lived-in and more underground (see below)'
+          ],
+          links: { store: 'https://play.google.com/store/apps/details?id=com.rockbite.rootrush' },
+          compare: {
+            before: './rockbite/root-rush-base-camp-before.mp4',
+            after: './rockbite/root-rush-base-camp-after.mp4',
+            width: 390,
+            height: 844
+          }
+        },
+        {
+          name: 'repop',
+          tag: 'idle city builder',
+          text: ['wrote the story for a submarine event in this live post-apocalyptic idle city builder and built it into the space itself:'],
+          did: [
+            'every item you find is a real piece of the world\'s history',
+            'the clues are timed so the mystery unfolds one room at a time',
+            'the opening hooks the player while giving almost nothing away, and the story builds to a shocking twist at the end',
+            'glowing footprints lead players through the rooms, so they never get lost and never lose the thread of the story'
+          ],
+          links: { store: 'https://play.google.com/store/apps/details?id=com.rockbite.arcworld' },
+          doc: { name: 'narrative design doc', file: './rockbite/repop-submarine-narrative-design.pdf' },
+          map: {
+            img: './rockbite/repop-submarine.webp',
+            width: 760,
+            height: 2316,
+            alt: 'the submarine from above',
+            intro: 'a peek inside the doc. read all of it here:',
+            reveal: 16,
+            acts: [
+              { name: 'act i: boarding', note: 'salvage, and something wrong', beats: [
+                [1, 40.45, 88.87, 'broken hull', 'cut the breaker, take service access. the crew is here for salvage.'],
+                [2, 20.6, 74.46, 'infirmary', 'a teddy bear behind the curtain, with m.v. stitched on it.'],
+                [3, 27.28, 80.72, 'command room', 'an old recorder: "i\'m still aboard... i\'ll be waiting."'],
+                [4, 50.95, 78.77, 'command terminal', 'a log signed c. print the safe code.']
+              ]},
+              { name: 'act ii: grown here', note: 'the crew, the lab, the photo', beats: [
+                [5, 88.44, 71.25, 'lab', 'close the valve. the green haze looks like the mist. "day 46. still growing."'],
+                [6, 78.53, 70.29, 'lab', 'the gas was meant to keep the specimen asleep.'],
+                [7, 16.54, 62.9, 'galley', 'sweets nobody got to finish.'],
+                [8, 76.41, 67.27, 'frozen pantry', 'a celebration cake, never eaten.'],
+                [9, 30.26, 51.76, 'crew quarters', 'a younger overseer in the crew photo.']
+              ]},
+              { name: 'act iii: the a17 trail', note: 'following the cargo', beats: [
+                [10, 69.38, 43.38, 'cargo hold', 'restricted access and the spare pump handle.'],
+                [11, 86.71, 55.43, 'dive bay', 'drain the pit. the diver\'s bag holds the a17 tag.'],
+                [12, 27.83, 46.21, 'torpedo bay', 'a dna capsule marked a17, hidden in a torpedo tube.'],
+                [13, 53.38, 63.81, 'captain\'s quarters', 'the safe opens. a plan to a hidden archive.'],
+                [14, 42.48, 29.88, 'reactor', 'quiet on purpose, before the climb.'],
+                [15, 54.27, 23.92, 'engines', 'a hideout behind the jammed fan. jules verne joins.']
+              ]},
+              { name: 'act iv: release approved', note: 'the reveal and the hook', beats: [
+                [16, 55.26, 56.97, 'hidden archive', 'the a17 label: "release approved: c." was i... the captain?'],
+                [17, null, null, 'ending', 'four pictures, then hattori hanzo and the trophy.']
+              ]}
+            ]
+          }
+        }
+      ],
+      facts: { studio: 'rockbite games', location: 'yerevan', role: 'level designer, gameplay developer', years: 'apr 2026 - present' },
+      tools: []
+    },
+    {
+      key: 'elden-ring-study',
+      name: 'elden ring level design study',
+      tag: 'level design',
+      cover: './covers/elden-ring-study-v4.webp',
+      blurb: 'taking apart an early dungeon from elden ring before rebuilding it in unreal engine.',
+      about: ['elden ring was one of the first big open world games i played, with no prior experience in games of this sort. it was extremely overwhelming at first, but then it clicked. it is the first game that made me understand the importance of level design, which is why i value it so much and decided to dedicate my time to studying it further.', 'for this study i chose the stormfoot catacombs, a small dungeon from the early game. i will be rebuilding it in unreal engine to learn the engine along the way.', 'the dungeon asks for little equipment, only good timing and use of the surroundings, which makes it a good introduction to using the environment to your advantage.'],
+      did: [],
+      mapNote: 'overall, the level is a great introduction to environment maneuvering, timing and a short puzzle, with some hands-on combat too.',
+      steps: [
+        { name: '2. building the platforms based on the diagram', text: 'in progress' }
+      ],
+      learned: ['everything in this level has a clear answer to the question "why". why is it placed this way? why this many enemies? why is this here? each choice has its own reasoning, and that is what makes elden ring\'s level design so impressive.'],
+      facts: { genre: 'souls-like dungeon', platform: '', engine: 'unreal engine 5', status: 'in progress', year: '2026', role: 'level design' },
+      tools: ['clip studio paint'],
+      links: { play: '', itch: '', store: '', github: '', gdd: '' },
+      shots: [],
+      map: {
+        img: './elden-ring-study/stormfoot-map.webp',
+        width: 2000,
+        height: 1650,
+        alt: 'my drawing of the stormfoot catacombs from above',
+        intro: 'the first step is the diagram the level will be based on. the numbers on the map show the progression through the level. click on them to read my personal analysis of each area.',
+        notes: [
+          [1, 24.80, 65.15, 'the fork', 'the player enters and sees two ways to go. one leads down, the other stays on the same level. going down suggests a bigger commitment, so the level nudges the player to check the room in front first and then head down.'],
+          [2, 28.50, 47.88, 'side room', 'the player collects the root resin and deals with two enemies. the room introduces the kind of enemies found in this dungeon. they hide behind doorways, one of the many ways the game teaches players to be careful.'],
+          [3, 53.25, 64.85, 'locked door', 'no enemies here, only a grave glovewort. the room exists to show the lock that has to be opened to reach the final stage, which gives the player a reason to explore.'],
+          [4, 55.75, 35.15, 'big room', 'further down, to the north, the player is attacked right away and the only way is forward. the rewards sit near the enemies, so they have to be fought for. shots also come from the middle level above, where the player can\'t fight back up close. the area is big enough to maneuver around, but without ranged attacks, the only answer is to move on to the small room.'],
+          [5, 55.75, 9.09, 'small room', 'it takes the player away from the shots, but the enemies from the big room keep following, and now there is fire ahead. the room gives space to breathe or fight: a second chance to deal with them.'],
+          [6, 67.00, 9.21, 'first fire', 'the fire is long enough that the hallway can\'t be entered without good timing. the opening on the right is a place to hide after a mistake. this fire teaches how the trap works, so the player can use it to their advantage at the second one.'],
+          [7, 88.25, 7.58, 'behind the first fire', 'an item draws attention, and hitting the back of the pillar stops the fire. stepping on the pillar on the way back turns it on again, and it shoots the player from behind. it is a nasty trick, but a fair one: if something can be turned off, it can be turned on again. only a very attentive player will see it coming.'],
+          [8, 69.50, 25.76, 'second fire', 'this area seems optional at first. with the same timing, and the small side room as cover, the player gets behind the second fire.'],
+          [9, 71.00, 49.09, 'five enemies', 'an unfair fight that rewards using the environment and what the first fire taught. the player can go back, hide in the small side room in the fire hallway and wait for all five to follow. the fire damages them enough to leave one or two. then the player can return, collect the items, turn off the fire and climb the ladder.'],
+          [10, 31.00, 7.58, 'upper level', 'more enemies and more items further in. at first there seems to be nowhere left to go, but the only opening is the open space, so the player naturally looks down and sees the big space passed before the first fire. the way forward is not obvious at first look, but it is not unclear either.'],
+          [11, 33.75, 19.70, 'lever', 'a well-aimed jump lands on a platform between the upper and lower level. this is where the player finally gets to deal with the enemy that was shooting into the big room. the lever here opens the locked door from the beginning.'],
+          [12, 59.75, 65.45, 'back to the door', 'one more jump down leads back to the locked door. now it is open, and the level has looped back to where it started.'],
+          [13, 86.00, 57.58, 'final boss', 'the player defeats the boss, gets the ashes and leaves the catacombs.']
+        ]
+      }
+    },
+    {
+      key: 'kami-hovani',
+      name: 'kami hovani',
+      tag: 'video game',
+      cover: './covers/kami-hovani.webp',
+      video: './covers/kami-hovani.mp4',
+      blurb: 'a 2d turn-based rpg rooted in armenian mythology, where human emotions become gods.',
+      about: ['kami hovani is a 2d turn-based rpg inspired by ancient armenian mythology and folklore. you play kami, a shepherd from a village near mount nemrut, on a quest to restore balance in a world where human emotions show up as powerful gods.', 'the fights use tarot cards: every god and creature kami meets has its own card, and you lay them out in spreads that grow bigger as the game goes on. each slot in a spread carries an emotion, and matching a card to it makes the card stronger.', 'the world has four areas, hayasa, tigris, the underworld and nemrut, each with its own viewpoints, mini levels and bosses. and yes, you can pet the dog.', 'it started as my capstone project, and the design document went through three drafts.'],
+      did: [],
+      facts: { genre: 'turn-based rpg, card combat', platform: 'windows', engine: 'unity', status: 'prototype', year: '2025-2026', role: 'art, programming, design' },
+      tools: ['clip studio paint', 'miro'],
+      links: { play: '', itch: 'https://karmirarev.itch.io/kami-hovani', store: '', github: '', gdd: '' },
+      shots: []
+    },
+    {
+      key: 'bebe-heist',
+      jam: true,
+      name: 'bebe heist',
+      tag: 'video game',
+      cover: './covers/bebe-heist.webp',
+      video: './covers/bebe-heist.mp4',
+      blurb: 'a stealth game about robbing a bank run by babies while being armed with cheese.',
+      about: ['the theme for global game jam 2026 was "mask".', 'we used the idea of babies not having object permanence, and the player had to sneak into a bank run by babies and freeze them by slapping a slice of cheese on their faces. from babies perspective there is no one there whenever their face is covered, hence the player can steal in peace.', 'object permanence: the cognitive understanding that people and objects still exist even when you cannot see, hear, or touch them.'],
+      did: [],
+      facts: { genre: 'stealth heist', platform: 'browser', engine: 'javascript', status: 'playable', year: '2026', role: 'vibecoding, art' },
+      tools: ['clip studio paint'],
+      links: { play: './games/bebe-heist/', itch: '', store: '', github: '', gdd: '' },
+      shots: []
+    },
+    {
+      key: 'pingala',
+      name: 'pingala',
+      tag: 'mobile game',
+      cover: './covers/pingala.webp',
+      blurb: 'a single-player code-breaking game',
+      about: ['a single-player code-breaking game i used to play with my brother, turned into a playable game at his request.'],
+      did: [],
+      facts: { genre: 'code-breaking puzzle', platform: 'mobile, browser', engine: 'unity', status: 'playable', year: '2026', role: 'programmer, game designer' },
+      tools: [],
+      embed: { build: './games/pingala/Build/pingala-web', width: 405, height: 720 },
+      links: { play: './games/pingala/', itch: '', store: '', github: '', gdd: '' },
+      shots: []
+    },
+    {
+      key: 'train-game',
+      name: 'train game',
+      tag: 'video game',
+      cover: './covers/train-game-v2.webp',
+      blurb: 'a prototype i am making: fly a zeppelin tied to a running train and dodge what comes at it.',
+      about: ['made for the opening night of rea festival, where there was a huge blank wall with a train prop under it, so the game is about a character sitting on a train and steering her zeppelin through obstacles to join a group of hot air balloons.', 'arrows or wasd to fly, m for sound, f for full screen.'],
+      did: [],
+      facts: { genre: '', platform: 'browser', engine: '', status: 'prototype', year: '2026', role: '' },
+      tools: [],
+      links: { play: './games/train-game/', itch: '', store: '', github: '', gdd: '' },
+      shots: []
+    },
+    {
+      key: 'disco-market',
+      jam: true,
+      name: 'disco market',
+      tag: 'video game',
+      cover: './covers/disco-market-v3.webp',
+      blurb: 'a rhythm game about being the best unappreciated dj in a supermarket.',
+      about: ['the theme for gmtk game jam 2025 was "loop".', 'we turned the theme into a music loop where the scanning machine at the supermarket glitches and keeps repeating the scanned object\'s beeps while accidentally making music out of them.', 'we were planning to add a gameplay of customers looking for certain items from their shopping list and making music with them but did not manage to, instead we have the best music making software out there.'],
+      did: [],
+      facts: { genre: 'rhythm', platform: 'windows', engine: 'godot', status: 'released', year: '2025', role: 'art, programming' },
+      tools: ['clip studio paint'],
+      links: { play: '', itch: 'https://thesenpie.itch.io/disco-market', store: '', github: 'https://github.com/TheSenPie/disco-market', gdd: '' },
+      shots: []
+    }
+  ];
+
+  const LINK_NAMES = {
+    play: 'play in browser',
+    itch: 'itch.io',
+    store: 'google play',
+    appstore: 'app store',
+    trailer: 'trailer',
+    github: 'codebase',
+    gdd: 'gdd'
+  };
+
+  const OTHER = [
+    {
+      key: 'mini-me-and-you',
+      name: 'mini me and u',
+      tag: 'browser extension',
+      blurb: 'me and felix hanging out on the screen.',
+      href: '/projects/other/mini-me-and-you/',
+      cover: './covers/mini-me-and-you-v7.webp'
+    },
+    {
+      key: 'craft-mall',
+      name: 'craft mall',
+      tag: 'website',
+      blurb: 'a virtual mall where artists show their work for a week.',
+      href: '/projects/other/craft-mall/',
+      cover: './covers/craft-mall.webp'
+    }
+  ];
+
+  function otherCard(o) {
+    return `
+      <a class="game" href="${o.href}">
+        <span class="cover-box">
+          <canvas class="cover" data-toy="${o.key}"></canvas>
+          <img class="cover-pic" src="${o.cover}" alt="" loading="lazy">
+        </span>
+        <div class="body">
+          <p class="name">${o.name}</p>
+          <span class="tag">${o.tag}</span>
+          ${o.blurb ? `<p>${o.blurb}</p>` : ''}
+        </div>
+      </a>`;
+  }
+
+  function gameCard(g) {
+    return `
+      <a class="game" href="/projects/${g.key}/">
+        <span class="cover-box">
+          <canvas class="cover" data-toy="${g.key}"></canvas>
+          ${g.video ? `<video class="cover-pic" src="${g.video}" poster="${g.cover}" muted loop playsinline preload="none"></video>` : g.cover ? `<img class="cover-pic" src="${g.cover}" alt="" loading="lazy">` : ''}
+        </span>
+        <div class="body">
+          <p class="name">${g.name}</p>
+          <span class="tag">${g.tag}</span>
+          ${g.blurb ? `<p>${g.blurb}</p>` : ''}
+        </div>
+      </a>`;
+  }
+
+  function gamePage(g) {
+    const always = ['github', 'gdd'];
+    const keys = Object.keys(LINK_NAMES).filter(k => (g.links[k] || always.includes(k)) && !(g.embed && k === 'play'));
+    const main = g.embed ? null : ['play', 'itch', 'store', 'appstore'].find(k => g.links[k]);
+    const links = keys.map(k => g.links[k]
+      ? `<a class="${k === main ? 'main' : ''}" href="${g.links[k]}" target="_blank" rel="noopener">${LINK_NAMES[k]}</a>`
+      : `<span>${LINK_NAMES[k]} -</span>`
+    ).join('');
+    const about = g.about.length ? g.about.map(t => `<p>${t}</p>`).join('') : `<p>${g.blurb || 'more about this one soon.'}</p>`;
+    const text = `
+      ${links ? `<div class="get">${links}</div>` : ''}
+      <div class="block">
+        <p class="page-title">about</p>
+        ${about}
+      </div>
+      ${g.did.length ? `
+      <div class="block">
+        <p class="page-title">what i did</p>
+        <ul class="did">${g.did.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>` : ''}
+      ${g.shots.length ? `
+      <div class="block">
+        <p class="page-title">screenshots</p>
+        <div class="shots">${g.shots.map(src => `<img src="${src}" alt="${g.name}">`).join('')}</div>
+      </div>` : ''}`;
+    return `
+      <p class="back"><a href="/projects/games/">&lt; all games</a></p>
+      <div class="detail-head">
+        <p class="page-title">${g.name}</p>
+        <span class="tag">${g.tag}</span>
+      </div>
+      ${g.embed ? `
+      <div class="play-row">
+        <div class="player-col">
+          <div class="player ${g.embed.page ? 'running' : 'loading'}" style="aspect-ratio: ${g.embed.width} / ${g.embed.height}">
+            ${g.embed.page ? `<iframe class="player-game" src="${g.embed.page}" title="${g.name}"></iframe>` : `
+            <canvas class="player-game" id="player-game" tabindex="-1"></canvas>
+            <div class="player-bar"><i></i></div>`}
+          </div>
+        </div>
+        <div class="play-text">${text}</div>
+      </div>` : `
+      <div class="hero">${g.video ? `<video src="${g.video}" poster="${g.cover}" width="1280" height="720" autoplay muted loop playsinline></video>` : g.cover ? `<img src="${g.cover}" alt="${g.name}" width="1280" height="720">` : `<canvas data-toy="${g.key}"></canvas>`}</div>
+      ${text}
+      ${g.map ? `
+      <div class="block">
+        <p class="page-title">1. level diagram</p>
+        ${noteMap(g.map)}
+        <p>${g.mapNote}</p>
+      </div>` : ''}
+      ${g.steps ? g.steps.map(s => `
+      <div class="block">
+        <p class="page-title">${s.name}</p>
+        <p>${s.text}</p>
+      </div>`).join('') : ''}
+      ${g.learned ? `
+      <div class="block">
+        <p class="page-title">what i learned</p>
+        ${g.learned.map(t => `<p>${t}</p>`).join('')}
+      </div>` : ''}`}
+    `;
+  }
+
+
+  function compare(c) {
+    return `
+        <div class="compare">${['before', 'after'].map(k => `
+          <figure>
+            <figcaption>${k}:</figcaption>
+            <video src="${c[k]}" width="${c.width}" height="${c.height}" autoplay muted loop playsinline></video>
+          </figure>`).join('')}
+        </div>`;
+  }
+
+  function docPill(d, cls) {
+    return d.file
+      ? `<a class="${cls}" href="${d.file}" download>${d.name}</a>`
+      : `<span class="${cls}">${d.name} -</span>`;
+  }
+
+  function subMap(m, doc) {
+    const beats = m.acts.flatMap(a => a.beats);
+    const pins = beats.filter(b => b[1] !== null);
+    const pin = b => `pin${b[0] === m.reveal ? ' reveal' : ''}${b[1] === null ? ' end' : ''}`;
+    return `
+        <p class="map-intro">${m.intro} ${doc ? docPill(doc, 'pill') : ''}</p>
+        <div class="sub-map">
+          <div class="sub">
+            <img src="${m.img}" width="${m.width}" height="${m.height}" alt="${m.alt}" loading="lazy">
+            <svg viewBox="0 0 ${m.width} ${m.height}"><polyline points="${pins.map(b => b[1] * m.width / 100 + ',' + b[2] * m.height / 100).join(' ')}"/></svg>
+            ${pins.map(b => `<span class="${pin(b)}" data-beat="${b[0]}" style="left: ${b[1]}%; top: ${b[2]}%">${b[0]}</span>`).join('')}
+          </div>
+          <div class="beats">${m.acts.map(a => `
+            <p class="act">${a.name} <span>${a.note}</span></p>
+            <ul>${a.beats.map(b => `<li data-beat="${b[0]}"><span class="${pin(b)}">${b[0]}</span><span><b>${b[3]}.</b> ${b[4]}</span></li>`).join('')}</ul>`).join('')}
+          </div>
+        </div>`;
+  }
+
+  function noteMap(m) {
+    return `
+        <p>${m.intro}</p>
+        <div class="note-map">
+          <div class="sub">
+            <img src="${m.img}" width="${m.width}" height="${m.height}" alt="${m.alt}">
+            ${m.notes.map(n => `<button type="button" class="pin" data-note="${n[0]}" aria-label="${n[0]}: ${n[3]}" style="left: ${n[1]}%; top: ${n[2]}%">${n[0]}</button>`).join('')}
+          </div>
+          <div class="notes" aria-live="polite">${m.notes.map(n => `
+            <div class="note" data-note="${n[0]}"><b>${n[0]}. ${n[3]}.</b> ${n[4]}</div>`).join('')}
+          </div>
+        </div>`;
+  }
+
+  function studioPage(g) {
+    const games = g.work.map(w => {
+      const links = Object.keys(LINK_NAMES).filter(k => w.links[k]).map((k, i) =>
+        `<a class="${i ? '' : 'main'}" href="${w.links[k]}" target="_blank" rel="noopener">${LINK_NAMES[k]}</a>`
+      ).join('') + (w.doc && !w.map ? docPill(w.doc, '') : '');
+      const clips = !w.clips ? '' : w.clips.length
+        ? w.clips.map(src => `<video src="${src}" autoplay muted loop playsinline></video>`).join('')
+        : '<p class="clip-soon">clips soon</p>';
+      return `
+      <div class="block work">
+        <div class="detail-head">
+          <p class="page-title">${w.name}</p>
+          <span class="tag">${w.tag}</span>
+        </div>
+        ${links ? `<div class="get">${links}</div>` : ''}
+        ${w.text.map(t => `<p>${t}</p>`).join('')}
+        ${w.did ? `<ul class="did">${w.did.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+        ${clips ? `<div class="clips">${clips}</div>` : ''}
+        ${w.compare ? compare(w.compare) : ''}
+        ${w.map ? subMap(w.map, w.doc) : ''}
+      </div>`;
+    }).join('');
+    return `
+      <p class="back"><a href="/projects/games/">&lt; all games</a></p>
+      <div class="detail-head">
+        <p class="page-title">${g.name}</p>
+      </div>
+      ${g.about.map(t => `<p>${t}</p>`).join('')}
+      ${games}
+    `;
+  }
+
+
+  function gameWing(g) {
+    const rows = Object.keys(g.facts).map(k =>
+      `<div><dt>${k}</dt><dd>${g.facts[k] || '-'}</dd></div>`
+    ).join('');
+    return `
+      <p class="page-title">at a glance</p>
+      <dl class="facts">${rows}</dl>
+      <p class="page-title">additional tools</p>
+      <p class="tools">${g.tools.length ? g.tools.map(t => `<span>${t}</span>`).join('') : '-'}</p>
+    `;
+  }
+
+
+  const sections = {
+    games: `
+      <p class="page-title">games</p>
+      <div class="games">
+        <p class="page-title group-title">studio work</p>
+        <div class="games-grid">${GAMES.filter(g => g.work).map(gameCard).join('')}
+        </div>
+        <p class="page-title group-title">personal projects</p>
+        <div class="games-grid">${GAMES.filter(g => !g.jam && !g.work).map(gameCard).join('')}
+        </div>
+        <p class="page-title group-title">game jams</p>
+        <div class="games-grid">${GAMES.filter(g => g.jam).map(gameCard).join('')}
+        </div>
+      </div>
+    `,
+    other: `
+      <p class="page-title">other</p>
+      <div class="games">
+        <p>some other silly things i am working/worked on</p>
+        <div class="games-grid">${OTHER.map(otherCard).join('')}
+        </div>
+      </div>
+    `,
+  };
+
+  const wings = {
+    games: `
+      <div class="card intro">
+        <img src="./desk.gif" alt="pixel me at my desk">
+        <p class="page-title name">marita movsisyan</p>
+        <p class="email">email: <span class="email-wrap"><span id="email">maritamovsisyan@gmail.com</span><button type="button" class="copy" title="copy email" onclick="copyEmail(this)"><svg class="clip" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button></span></p>
+        <p>game designer and developer in yerevan. i work on live mobile games at rockbite and make my own on the side: design docs, code, and art included!</p>
+      </div>
+
+      <div class="card find">
+        <p class="page-title">find me on</p>
+        <p>
+          <a href="https://www.linkedin.com/in/marita-movsisyan-155a3425b/" target="_blank" rel="noopener">linkedin</a>
+        </p>
+      </div>
+
+      <div class="card">
+        <p><a href="./marita-movsisyan-cv.pdf?v=3" target="_blank" rel="noopener">download resume (pdf)</a></p>
+      </div>
+    `,
+  };
+
+  wings.other = wings.games;
+
+  GAMES.forEach(g => {
+    sections[g.key] = g.work ? studioPage(g) : gamePage(g);
+    wings[g.key] = gameWing(g);
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+  }
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  document.getElementById('wing').innerHTML = wings.games;
+  document.getElementById('wing').classList.remove('only-toy');
+  const landing = {
+    content: [...document.getElementById('content').childNodes],
+    wing: [...document.getElementById('wing').childNodes]
+  };
+  function showLanding() {
+    stopPlayer();
+    document.getElementById('content').replaceChildren(...landing.content);
+    const wing = document.getElementById('wing');
+    wing.replaceChildren(...landing.wing);
+    wing.classList.remove('cites');
+    if (window.startToys) window.startToys();
+  }
+
+  siteRoute('/projects/', {
+    has: key => Object.hasOwn(sections, key),
+    show: show,
+    landing: showLanding
+  });
+
+  var player = null;
+  function stopPlayer() {
+    if (player) player.Quit().catch(() => {});
+    player = null;
+  }
+  function loadScript(src) {
+    return new Promise((ok, fail) => {
+      const js = document.createElement('script');
+      js.src = src;
+      js.onload = ok;
+      js.onerror = fail;
+      document.head.appendChild(js);
+    });
+  }
+  function startPlayer(key) {
+    const g = GAMES.find(x => x.key === key), b = g.embed.build;
+    const box = document.querySelector('.player'), bar = box.querySelector('.player-bar i');
+    const ready = window.createUnityInstance ? Promise.resolve() : loadScript(b + '.loader.js');
+    ready.then(() => createUnityInstance(document.getElementById('player-game'), {
+      dataUrl: b + '.data.unityweb',
+      frameworkUrl: b + '.framework.js.unityweb',
+      codeUrl: b + '.wasm.unityweb',
+      companyName: 'karmirarev',
+      productName: g.name,
+      productVersion: '1.0'
+    }, p => { bar.style.width = (p * 100) + '%'; })).then(inst => {
+      if (!document.getElementById('player-game')) { inst.Quit(); return; }
+      player = inst;
+      box.classList.remove('loading');
+      box.classList.add('running');
+    }).catch(() => {
+      box.classList.remove('loading');
+      box.querySelector('.player-bar').hidden = true;
+      box.insertAdjacentHTML('beforeend', '<p class="player-error">the game could not load, try reloading the page.</p>');
+    });
+  }
+
+  function show(section) {
+    stopPlayer();
+    document.getElementById('content').innerHTML = sections[section];
+    const wing = document.getElementById('wing');
+    wing.innerHTML = wings[section] || '';
+    wing.classList.remove('only-toy');
+    document.querySelectorAll('.shots img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('active');
+      });
+    });
+    document.querySelectorAll('.hero video, .clips video, .compare video').forEach(v => v.play().catch(() => {}));
+    document.querySelectorAll('[data-beat]').forEach(el => {
+      const same = () => document.querySelectorAll(`[data-beat="${el.dataset.beat}"]`);
+      el.addEventListener('mouseenter', () => same().forEach(x => x.classList.add('on')));
+      el.addEventListener('mouseleave', () => same().forEach(x => x.classList.remove('on')));
+    });
+    document.querySelectorAll('.pin[data-note]').forEach(pin => {
+      const open = () => document.querySelectorAll('[data-note]').forEach(el => el.classList.toggle('on', el.dataset.note === pin.dataset.note));
+      ['mouseenter', 'focus', 'click'].forEach(type => pin.addEventListener(type, open));
+    });
+    document.querySelectorAll('a.game').forEach(card => {
+      const v = card.querySelector('video.cover-pic');
+      if (!v) return;
+      card.addEventListener('mouseenter', () => v.play().catch(() => {}));
+      card.addEventListener('mouseleave', () => v.pause());
+    });
+    if (GAMES.some(g => g.key === section)) window.scrollTo(0, 0);
+    const game = GAMES.find(g => g.key === section);
+    if (game && game.embed && game.embed.build) startPlayer(game.key);
+    if (window.startToys) window.startToys();
+  }
+
+  function copyEmail(btn) {
+    var text = document.getElementById('email').textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      btn.classList.add('done');
+      setTimeout(function () { btn.classList.remove('done'); }, 1500);
+    });
+  }
+</script>
+
+<script src="/nav.js?v=85"></script>
+<script src="/toys.js?v=34"></script>
+<script>if (window.startToys) window.startToys();</script>
+</body>
+</html>

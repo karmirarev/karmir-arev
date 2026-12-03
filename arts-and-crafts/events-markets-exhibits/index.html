@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <base href="/arts-and-crafts/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>events-markets-exhibits - karmirarev</title>
+  <meta name="generator" content="tools/pages.py">
+  <meta name="description" content="artsy stuff i am working/worked on">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="events-markets-exhibits">
+  <meta property="og:description" content="artsy stuff i am working/worked on">
+  <meta property="og:url" content="https://xn--y9aamws5a2fcbv.xn--y9a3aq/arts-and-crafts/events-markets-exhibits/">
+  <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark')document.documentElement.dataset.theme='dark'})()</script>
+  <link rel="stylesheet" href="../gallery.css?v=7">
+  <link rel="stylesheet" href="../site.css?v=87">
+  <style>
+    .model-wrap {
+      position: relative;
+      max-width: 460px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .credit {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 12px;
+      margin: 10px 0 0;
+      line-height: 1.5;
+    }
+    .credit dt {
+      color: var(--maroon);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+    .credit dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    .piece {
+      max-width: 460px;
+      margin: 0 auto;
+      padding-bottom: 18px;
+    }
+    .piece img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+    }
+    .piece img:hover {
+      outline: 2px solid var(--green);
+    }
+    .model-loading {
+      position: absolute;
+      left: 20%;
+      right: 20%;
+      top: 45%;
+      margin: 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--maroon);
+      pointer-events: none;
+    }
+    .model-loading[hidden] {
+      display: none;
+    }
+    .model-bar {
+      display: block;
+      height: 10px;
+      margin-top: 8px;
+      border: 1px solid var(--maroon);
+      border-radius: 5px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .model-bar i {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--green);
+    }
+    .model {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      margin: -20% 0 -6%;
+      background: transparent;
+      --poster-color: transparent;
+    }
+    .content {
+      position: relative;
+      overflow: hidden;
+    }
+    .content:has(.parade) {
+      display: flex;
+      flex-direction: column;
+    }
+    .parade {
+      margin: auto 0 -8px;
+      padding-top: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .parade img {
+      flex-shrink: 0;
+    }
+    @media (max-width: 700px) {
+      .parade {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 4%;
+      }
+      .parade img {
+        width: calc(var(--w) * 2);
+      }
+    }
+    .empty-note {
+      color: var(--maroon);
+    }
+    .event {
+      padding: 4px 0 24px;
+      border-bottom: 1px dashed var(--orange);
+    }
+    .event:last-child {
+      border-bottom: 0;
+    }
+    .when {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--maroon);
+      margin: 0 0 10px;
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .shots {
+      align-items: start;
+    }
+    .shots img, .shots video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .shots.rea {
+      grid-template-columns: 1fr;
+    }
+    .shots.byob {
+      grid-template-columns: 1fr calc((100% - 26px) / 2.3593);
+    }
+    .shots.market {
+      grid-template-columns: 0.7641fr 0.75fr 0.75fr;
+    }
+    .shots.byob .me {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+    }
+    .shots.bazaar {
+      grid-template-columns: 1fr 0.75fr;
+    }
+    .stack {
+      position: relative;
+      aspect-ratio: 1;
+    }
+    .shots .stack img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 57%;
+      box-shadow: 4px 4px 0 var(--lilac);
+      visibility: hidden;
+    }
+    .shots .stack img.wide {
+      width: 80%;
+    }
+    .shots img, .shots video {
+      cursor: pointer;
+    }
+    .shots img:hover, .shots video:hover {
+      outline: 2px solid var(--green);
+    }
+    .shots.bazaar img {
+      cursor: auto;
+    }
+    .shots.bazaar img:hover {
+      outline: 0;
+    }
+    .story {
+      box-sizing: border-box;
+      padding: 4px 0 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--orange);
+    }
+    .event {
+      box-sizing: border-box;
+    }
+    .story:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+    }
+    .event.keep-line,
+    .story.keep-line {
+      border-bottom: 1px dashed var(--orange);
+    }
+    .story .when {
+      margin-bottom: 2px;
+    }
+    .story .page-title {
+      margin-top: 0;
+    }
+    .story p {
+      line-height: 1.6;
+    }
+    .story .award {
+      display: block;
+      width: 80%;
+      height: auto;
+      margin: 18px auto 10px;
+      transform: rotate(-4deg);
+      box-shadow: 4px 4px 0 var(--lilac);
+      cursor: pointer;
+    }
+    .story .award:hover {
+      outline: 2px solid var(--green);
+    }
+    .zine-fold {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .zine-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1;
+      box-sizing: border-box;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 1px solid var(--maroon);
+      border-radius: 2px;
+      background: var(--paper);
+      color: var(--maroon);
+      cursor: pointer;
+    }
+    .zine-arrow:hover {
+      background: var(--lime);
+    }
+    .zine-arrow.prev {
+      left: 0;
+    }
+    .zine-arrow.next {
+      right: 0;
+    }
+    .gallery-item.bundle {
+      display: flex;
+      gap: 4px;
+    }
+    .gallery-item.bundle img {
+      flex: 1;
+      min-width: 0;
+    }
+    .gallery-item.bundle img:hover {
+      outline: none;
+    }
+    .gallery-item.bundle:hover {
+      outline: 2px solid var(--green);
+    }
+    .lightbox-set {
+      display: flex;
+      gap: 10px;
+      max-width: 90%;
+    }
+    .lightbox-set[hidden] {
+      display: none;
+    }
+    .lightbox .lightbox-set img {
+      flex: none;
+      max-width: calc((90vw - 20px) / 3);
+      max-height: 90vh;
+    }
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font: inherit;
+      font-size: 16px;
+      line-height: 1;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--maroon);
+      border-radius: 2px;
+      background: var(--paper);
+      color: var(--maroon);
+      cursor: pointer;
+    }
+    .lightbox-arrow:hover {
+      background: var(--lime);
+    }
+    .lightbox-arrow.prev {
+      left: 20px;
+    }
+    .lightbox-arrow.next {
+      right: 20px;
+    }
+    @media (max-width: 700px) {
+      .lightbox-set {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      .lightbox .lightbox-set img {
+        max-width: 80vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-layout">
+  <div class="wing" id="wing">
+    <div class="card intro">
+      <img src="../projects/desk.gif" alt="pixel me at my desk">
+      <p class="page-title name">marita movsisyan</p>
+      <p class="email">email: <span class="email-wrap"><span id="email">maritamovsisyan@gmail.com</span><button type="button" class="copy" title="copy email" onclick="copyEmail(this)"><svg class="clip" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button></span></p>
+      <p>i grew up in arshaluys village, in a family full of artists and scientists. after taking art classes as a kid and later studying programming in college, i found myself working in game development. still, drawing has never left my daily routine, as i make sure to take part in events, exhibitions and markets, both engaging with and contributing to the community.</p>
+    </div>
+
+    <div class="card find">
+      <p class="page-title">find me on</p>
+      <p>
+        <a href="https://www.instagram.com/karmirarev__" target="_blank" rel="noopener">instagram</a>
+      </p>
+    </div>
+  </div>
+  <div class="content" id="content">
+        <p class="page-title">arts and crafts</p>
+        <p>artsy stuff i am working/worked on</p>
+    <div class="folders" data-folders="/arts-and-crafts/"></div>
+    <div class="parade">
+      <img src="./deco/seal.png" alt="" style="--w:9.4%;width:var(--w)">
+      <img src="./deco/moth.png" alt="" style="--w:14.5%;width:var(--w)">
+      <img src="./deco/funnelman.png" alt="" style="--w:12.5%;width:var(--w)">
+      <img src="./deco/chairbird.png" alt="" style="--w:16.1%;width:var(--w)">
+      <img src="./deco/frog.png" alt="" style="--w:5.7%;width:var(--w)">
+      <img src="./deco/snailhare.png" alt="" style="--w:10.3%;width:var(--w)">
+      <img src="./deco/dog.png" alt="" style="--w:11.8%;width:var(--w)">
+      <img src="./deco/turtle.png" alt="" style="--w:11.8%;width:var(--w)">
+    </div>
+  </div>
+
+  <div class="menu" id="menu"></div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">x</span>
+  <img id="lightbox-img" src="" alt="">
+  <video id="lightbox-video" muted loop playsinline hidden></video>
+  <div class="lightbox-set" id="lightbox-set" hidden></div>
+  <button type="button" class="lightbox-arrow prev" onclick="stepLightbox(-1)" hidden>&lt;</button>
+  <button type="button" class="lightbox-arrow next" onclick="stepLightbox(1)" hidden>&gt;</button>
+</div>
+
+<script src="/route.js?v=1"></script>
+<script>
+  const sections = {
+    'drawings': `
+      <p class="page-title">drawings</p>
+      <div class="event">
+        <div class="gallery">
+          <div class="gallery-item"><img src="./thumbs/gamemainmenu.webp" data-full="./drawings/gamemainmenu.gif" width="560" height="315" loading="lazy" alt="gamemainmenu"></div>
+          <div class="gallery-item"><img src="./thumbs/train-game-tunnel.webp" data-full="./drawings/train-game-tunnel.webp" width="560" height="315" loading="lazy" alt="train-game-tunnel"></div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="gallery">
+          <div class="gallery-item"><img src="./thumbs/characterconcept.webp" data-full="./drawings/characterconcept.gif" width="480" height="360" loading="lazy" alt="characterconcept"></div>
+          <div class="gallery-item"><img src="./thumbs/pilote.webp" data-full="./drawings/pilote.gif" width="560" height="420" loading="lazy" alt="pilote"></div>
+          <div class="gallery-item"><img src="./thumbs/events/1.webp" data-full="./events-markets-exhibits/1.gif" width="560" height="315" loading="lazy" alt="byob 1"></div>
+          <div class="gallery-item"><img src="./thumbs/events/2.webp" data-full="./events-markets-exhibits/2.gif" width="560" height="315" loading="lazy" alt="byob 2"></div>
+          <div class="gallery-item"><img src="./thumbs/events/3.webp" data-full="./events-markets-exhibits/3.gif" width="560" height="315" loading="lazy" alt="byob 3"></div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="gallery">
+          <div class="gallery-item bundle" id="hazel"><img src="./thumbs/digital-15.webp" data-full="./drawings/digital-15.webp" width="560" height="792" loading="lazy" alt="hazel against the panel, page 1"><img src="./thumbs/digital-16.webp" data-full="./drawings/digital-16.webp" width="560" height="792" loading="lazy" alt="hazel against the panel, page 2"><img src="./thumbs/digital-17.webp" data-full="./drawings/digital-17.webp" width="560" height="792" loading="lazy" alt="hazel against the panel, page 3"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-14.webp" data-full="./drawings/digital-14.webp" width="560" height="210" loading="lazy" alt="digital-14"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-1.webp" data-full="./drawings/digital-1.webp" width="560" height="747" loading="lazy" alt="digital-1"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-2.webp" data-full="./drawings/digital-2.webp" width="560" height="420" loading="lazy" alt="digital-2"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-3.webp" data-full="./drawings/digital-3.webp" width="560" height="700" loading="lazy" alt="digital-3"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-4.webp" data-full="./drawings/digital-4.webp" width="560" height="448" loading="lazy" alt="digital-4"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-5.webp" data-full="./drawings/digital-5.webp" width="560" height="792" loading="lazy" alt="digital-5"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-6.webp" data-full="./drawings/digital-6.webp" width="560" height="407" loading="lazy" alt="digital-6"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-7.webp" data-full="./drawings/digital-7.webp" width="560" height="792" loading="lazy" alt="digital-7"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-8.webp" data-full="./drawings/digital-8.webp" width="560" height="700" loading="lazy" alt="digital-8"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-9.webp" data-full="./drawings/digital-9.webp" width="560" height="641" loading="lazy" alt="digital-9"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-10.webp" data-full="./drawings/digital-10.webp" width="560" height="726" loading="lazy" alt="digital-10"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-11.webp" data-full="./drawings/digital-11.webp" width="560" height="792" loading="lazy" alt="digital-11"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-12.webp" data-full="./drawings/digital-12.webp" width="560" height="327" loading="lazy" alt="digital-12"></div>
+          <div class="gallery-item"><img src="./thumbs/digital-13.webp" data-full="./drawings/digital-13.webp" width="560" height="709" loading="lazy" alt="digital-13"></div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="gallery">
+          <div class="gallery-item"><img src="./thumbs/thebirdfromyesterday.webp" data-full="./drawings/thebirdfromyesterday.webp" width="560" height="421" loading="lazy" alt="thebirdfromyesterday"></div>
+          <div class="gallery-item"><img src="./thumbs/spaceseal.webp" data-full="./drawings/spaceseal.webp" width="560" height="641" loading="lazy" alt="spaceseal"></div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="gallery">
+          <div class="gallery-item"><img src="./thumbs/postcard-4.webp" data-full="./drawings/postcard-4.webp" width="560" height="789" loading="lazy" alt="postcard-4"></div>
+          <div class="gallery-item"><img src="./thumbs/postcard-1.webp" data-full="./drawings/postcard-1.webp" width="560" height="397" loading="lazy" alt="postcard-1"></div>
+          <div class="gallery-item"><img src="./thumbs/postcard-3.webp" data-full="./drawings/postcard-3.webp" width="560" height="789" loading="lazy" alt="postcard-3"></div>
+          <div class="gallery-item"><img src="./thumbs/postcard-2.webp" data-full="./drawings/postcard-2.webp" width="560" height="789" loading="lazy" alt="postcard-2"></div>
+          <div class="gallery-item"><img src="./thumbs/postcard-5.webp" data-full="./drawings/postcard-5.webp" width="560" height="789" loading="lazy" alt="postcard-5"></div>
+          <div class="gallery-item"><img src="./thumbs/postcard-6.webp" data-full="./drawings/postcard-6.webp" width="560" height="789" loading="lazy" alt="postcard-6"></div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="zine-fold" data-outside="./drawings/zine-2.webp" data-poster="./drawings/zine-1.webp"></div>
+      </div>
+      <div class="event">
+        <div class="gallery">
+          <div class="gallery-item"><img src="./thumbs/theboyandtheheroin.webp" data-full="./drawings/theboyandtheheroin.webp" width="560" height="698" loading="lazy" alt="theboyandtheheroin"></div>
+          <div class="gallery-item"><img src="./thumbs/theyellowwallpaper.webp" data-full="./drawings/theyellowwallpaper.webp" width="560" height="792" loading="lazy" alt="theyellowwallpaper"></div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="gallery">
+          <div class="gallery-item"><img src="./thumbs/sketch-1.webp" data-full="./drawings/sketch-1.webp" width="560" height="747" loading="lazy" alt="sketch-1"></div>
+          <div class="gallery-item"><img src="./thumbs/sketch-2.webp" data-full="./drawings/sketch-2.webp" width="560" height="747" loading="lazy" alt="sketch-2"></div>
+          <div class="gallery-item"><img src="./thumbs/sketch-3.webp" data-full="./drawings/sketch-3.webp" width="560" height="747" loading="lazy" alt="sketch-3"></div>
+          <div class="gallery-item"><img src="./thumbs/sketch-4.webp" data-full="./drawings/sketch-4.webp" width="560" height="747" loading="lazy" alt="sketch-4"></div>
+          <div class="gallery-item"><img src="./thumbs/sketch-5.webp" data-full="./drawings/sketch-5.webp" width="560" height="747" loading="lazy" alt="sketch-5"></div>
+        </div>
+      </div>
+    `,
+    'clay': `
+      <p class="page-title">clay</p>
+      <br>
+      <div class="gallery" id="gallery">
+      </div>
+    `,
+    'papercraft': `
+      <p class="page-title">papercraft</p>
+      <div class="event keep-line">
+        <div class="piece"><img class="shot" src="./papercraft/saber.jpg" width="960" height="540" alt="saber papercraft, folded from paper"></div>
+      </div>
+    `,
+    '3d-model-painting': `
+      <p class="page-title">3d-model-painting</p>
+      <div class="event keep-line">
+        <div class="model-wrap"><model-viewer class="model" camera-orbit="180deg 75deg auto" min-camera-orbit="auto 75deg auto" max-camera-orbit="auto 75deg auto" src="./3d-model-painting/figurine-v3.glb" alt="3d printed figurine, painted by hand" camera-controls disable-pan disable-tap auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" disable-zoom touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.6" exposure="1.05"></model-viewer><p class="model-loading">loading<span class="model-bar"><i></i></span></p></div>
+      </div>
+    `,
+    'events-markets-exhibits': `
+      <p class="page-title">events-markets-exhibits</p>
+      <div class="event">
+        <div class="shots rea">
+          <img class="shot" src="./thumbs/events/rea-comics.webp" data-full="./events-markets-exhibits/rea-comics.webp" width="560" height="250" alt="">
+        </div>
+      </div>
+      <div class="event">
+        <div class="shots rea">
+          <video class="shot" src="./events-markets-exhibits/traingobrrr.mp4" poster="./thumbs/events/traingobrrr.webp" width="1280" height="764" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+      <div class="event">
+        <div class="shots bazaar">
+          <div class="stack">
+            <img src="./thumbs/postcard-6.webp" width="560" height="789" alt="postcard">
+            <img src="./thumbs/postcard-5.webp" width="560" height="789" alt="postcard">
+            <img src="./thumbs/postcard-2.webp" width="560" height="789" alt="postcard">
+            <img src="./thumbs/postcard-3.webp" width="560" height="789" alt="postcard">
+            <img class="wide" src="./thumbs/postcard-1.webp" width="560" height="397" alt="postcard">
+            <img src="./thumbs/postcard-4.webp" width="560" height="789" alt="postcard">
+          </div>
+          <img src="./thumbs/events/woods-bazaar.webp" width="560" height="747" alt="woods x rambalkoshe christmas bazaar poster">
+        </div>
+      </div>
+      <div class="event">
+        <div class="shots byob">
+          <img class="shot" src="./thumbs/events/1.webp" data-full="./events-markets-exhibits/1.gif" width="560" height="315" alt="">
+          <img class="shot" src="./thumbs/events/2.webp" data-full="./events-markets-exhibits/2.gif" width="560" height="315" alt="">
+          <img class="shot" src="./thumbs/events/3.webp" data-full="./events-markets-exhibits/3.gif" width="560" height="315" alt="">
+          <img class="shot me" src="./thumbs/events/ikindalookcoolhere.webp" data-full="./events-markets-exhibits/ikindalookcoolhere.jpg" width="560" height="695" alt="">
+        </div>
+      </div>
+      <div class="event">
+        <div class="shots market">
+          <img class="shot" src="./thumbs/events/4.webp" data-full="./events-markets-exhibits/4.jpg" width="560" height="733" alt="">
+          <img class="shot" src="./thumbs/events/5.webp" data-full="./events-markets-exhibits/5.jpg" width="560" height="747" alt="">
+          <img class="shot" src="./thumbs/events/7.webp" data-full="./events-markets-exhibits/7.jpg" width="560" height="747" alt="">
+        </div>
+      </div>
+    `,
+  };
+
+  const wings = {
+    'papercraft': `
+      <div class="story keep-line">
+        <p class="page-title">saber</p>
+        <dl class="credit">
+          <dt>franchise</dt><dd>fate/stay night</dd>
+          <dt>source</dt><dd><a href="https://mypapercraft.net/fate-stay-night-saber-papercraft/" target="_blank" rel="noopener">mypapercraft.net</a></dd>
+        </dl>
+      </div>
+    `,
+    '3d-model-painting': `
+      <div class="story keep-line">
+        <p class="page-title">ranni the witch</p>
+        <dl class="credit">
+          <dt>franchise</dt><dd>elden ring</dd>
+          <dt>source</dt><dd><a href="https://www.printables.com/model/278192-ranni-the-witch" target="_blank" rel="noopener">printables.com</a></dd>
+        </dl>
+      </div>
+    `,
+    'drawings': `
+      <div class="story"><p class="page-title">game assets</p></div>
+      <div class="story"><p class="page-title">animated</p></div>
+      <div class="story"><p class="page-title">digital</p></div>
+      <div class="story"><p class="page-title">traditional</p></div>
+      <div class="story"><p class="page-title">postcards</p></div>
+      <div class="story"><p class="page-title">zines</p></div>
+      <div class="story"><p class="page-title">fanarts</p></div>
+      <div class="story"><p class="page-title">sketches</p></div>
+    `,
+    'events-markets-exhibits': `
+      <div class="story">
+        <p class="when">nov 2026</p>
+        <p class="page-title">rea festival x rea comics</p>
+        <p>took part in the 2026 rea festival marani comics competition with other amazing artists and got third place! the pages are in <a href="/arts-and-crafts/drawings/" onclick="pendingOpen = 'hazel'">drawings</a>.</p>
+        <img class="shot award" src="./thumbs/events/rea-comics-award.webp" data-full="./events-markets-exhibits/rea-comics-award.webp" width="560" height="401" alt="comics award card for hazel against the panel">
+      </div>
+      <div class="story">
+        <p class="when">nov 7, 2026</p>
+        <p class="page-title">rea festival x hosq.co</p>
+        <p>worked on a game along with friends for rea festival's opening night. the goal was to interact with the space, so i thought making a <a href="/projects/train-game/">small video game</a> would be the best idea. since there was a huge blank wall with a train prop under it, i decided i could incorporate the train into a video game, and eventually made it about a character who is sitting on the train and controlling her zeppelin to pass through obstacles to join a group of hot air balloons. don't even ask.</p>
+      </div>
+      <div class="story">
+        <p class="when">dec 27-28, 2025</p>
+        <p class="page-title">woods x rambalkoshe bazaar</p>
+        <p>took part in the bazaar organized at the workplace that i work as an anticheat security qa engineer at, very funny.</p>
+      </div>
+      <div class="story">
+        <p class="when">nov 7, 2025</p>
+        <p class="page-title">byob at hosq.co</p>
+        <p>took part in BYOB (bring your own beamer) organized by hosq.co. looking back at these drawings, i find them too depressing. i remember drawing them right after i moved out, when i was missing our old village house.</p>
+      </div>
+      <div class="story">
+        <p class="when">nov 22-23, 2025</p>
+        <p class="page-title">exhibit-market at qrchi bazaar</p>
+        <p>saw an invitation to take part in an exhibit-market in qrchi bazaar with the focus being more on making connections and exchanging items rather than selling them. it actually worked and i met some coolsy people there. one of them even gave me sun shaped red earrings that i wear religiously.</p>
+      </div>
+    `,
+  };
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxVideo = document.getElementById('lightbox-video');
+  const lightboxSet = document.getElementById('lightbox-set');
+  const lightboxArrows = document.querySelectorAll('.lightbox-arrow');
+  let lightboxItems = [], lightboxAt = -1, pendingOpen = null;
+
+  const landing = {
+    content: [...document.getElementById('content').childNodes],
+    wing: [...document.getElementById('wing').childNodes]
+  };
+  function showLanding() {
+    document.getElementById('content').replaceChildren(...landing.content);
+    const wing = document.getElementById('wing');
+    wing.replaceChildren(...landing.wing);
+    wing.classList.remove('cites');
+  }
+
+  siteRoute('/arts-and-crafts/', {
+    has: key => Object.hasOwn(sections, key),
+    show: show,
+    landing: showLanding,
+    old: { 'digital-mixed-media': 'drawings' },
+    after: () => {
+      closeLightbox();
+      const el = pendingOpen && document.getElementById(pendingOpen);
+      pendingOpen = null;
+      if (el) openLightbox(el);
+    }
+  });
+
+  function alignEvents() {
+    var stories = document.querySelectorAll('#wing .story');
+    var events = document.querySelectorAll('#content .event');
+    if (!stories.length || stories.length !== events.length) return;
+    if (window.innerWidth <= 700) return;
+    stories.forEach(function (el) { el.style.marginTop = ''; el.style.minHeight = ''; });
+    events.forEach(function (el) { el.style.marginTop = ''; el.style.minHeight = ''; });
+    for (var i = 0; i < stories.length; i++) {
+      var st = stories[i].getBoundingClientRect().top;
+      var et = events[i].getBoundingClientRect().top;
+      if (et > st) stories[i].style.marginTop = (et - st) + 'px';
+      else if (st > et) events[i].style.marginTop = (st - et) + 'px';
+      var h = Math.max(stories[i].getBoundingClientRect().height, events[i].getBoundingClientRect().height);
+      stories[i].style.minHeight = h + 'px';
+      events[i].style.minHeight = h + 'px';
+    }
+  }
+  window.addEventListener('resize', alignEvents);
+  window.addEventListener('load', alignEvents);
+
+  function show(section) {
+    document.getElementById('content').innerHTML = sections[section];
+    const wing = document.getElementById('wing');
+    wing.innerHTML = wings[section] || '';
+    wing.classList.remove('only-toy');
+    document.querySelectorAll('#content img, #content video').forEach(function (m) {
+      m.addEventListener('load', alignEvents);
+      m.addEventListener('loadedmetadata', alignEvents);
+    });
+    alignEvents();
+    if (window.zineFold) window.zineFold();
+    document.querySelectorAll('#content .stack').forEach(stackCards);
+    document.querySelectorAll('#content model-viewer').forEach(mv => {
+      const note = mv.parentNode.querySelector('.model-loading'), bar = note.querySelector('i');
+      mv.addEventListener('progress', e => { bar.style.width = (e.detail.totalProgress * 100) + '%'; });
+      mv.addEventListener('load', () => { note.hidden = true; });
+      mv.addEventListener('error', () => { note.firstChild.textContent = 'the 3d model could not load, try reloading the page.'; });
+    });
+    if (document.querySelector('#content model-viewer') && !document.getElementById('mv-js')) {
+      const js = document.createElement('script');
+      js.id = 'mv-js';
+      js.type = 'module';
+      js.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+      document.head.appendChild(js);
+    }
+    const items = [...document.querySelectorAll('#content .gallery-item')].map(g => g.classList.contains('bundle') ? g : g.firstElementChild);
+    items.concat([...document.querySelectorAll('#content .shot, #wing .shot')]).forEach(el => {
+      el.addEventListener('click', () => openLightbox(el));
+    });
+    lightboxItems = section === 'drawings' ? items : [];
+    lightboxArrows.forEach(a => { a.hidden = !lightboxItems.length; });
+  }
+
+  function stackCards(box) {
+    const cards = [...box.children];
+    const n = cards.length;
+    const poses = [[-4, -3, 2], [3, 4, -1], [-2, -2, -3], [5, 2, 3], [-3, -4, 0], [2, 3, -2]];
+    const frames = [n, n, n, n];
+    for (let i = n - 1; i >= 1; i--) frames.push(i);
+    frames.push(1);
+    for (let i = 2; i < n; i++) frames.push(i);
+    function draw(count) {
+      cards.forEach((c, i) => {
+        const [r, x, y] = poses[i % poses.length];
+        c.style.visibility = i < count ? 'visible' : 'hidden';
+        c.style.transform = `translate(-50%, -50%) translate(${x}%, ${y}%) rotate(${r}deg)`;
+      });
+    }
+    draw(frames[0]);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let at = 0;
+    (function tick() {
+      if (!box.isConnected) return;
+      at = (at + 1) % frames.length;
+      draw(frames[at]);
+      setTimeout(tick, 300);
+    })();
+  }
+
+  function openLightbox(el) {
+    const isVideo = el.tagName === 'VIDEO';
+    const isSet = el.classList.contains('bundle');
+    lightboxImg.hidden = isVideo || isSet;
+    lightboxVideo.hidden = !isVideo;
+    lightboxSet.hidden = !isSet;
+    if (isSet) {
+      lightboxSet.replaceChildren(...[...el.querySelectorAll('img')].map(i => Object.assign(new Image(), { src: i.dataset.full, alt: i.alt })));
+      lightboxSet.scrollLeft = 0;
+    } else if (isVideo) {
+      lightboxVideo.src = el.currentSrc || el.src;
+      lightboxVideo.play();
+    } else lightboxImg.src = el.dataset.full || el.src;
+    lightboxAt = lightboxItems.indexOf(el);
+    lightbox.classList.add('active');
+  }
+
+  function stepLightbox(d) {
+    const n = lightboxItems.length;
+    if (!n || !lightbox.classList.contains('active')) return;
+    openLightbox(lightboxItems[(lightboxAt + d + n) % n]);
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    lightboxVideo.pause();
+  }
+
+  function copyEmail(btn) {
+    var text = document.getElementById('email').textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      btn.classList.add('done');
+      setTimeout(function () { btn.classList.remove('done'); }, 1500);
+    });
+  }
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+  });
+</script>
+
+<script src="/arts-and-crafts/zine.js?v=6"></script>
+<script src="/nav.js?v=85"></script>
+</body>
+</html>

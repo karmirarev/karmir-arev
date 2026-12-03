@@ -70,12 +70,26 @@ height. Under 700px the order is menu, content, wing, and an empty wing is hidde
 Section pages (`projects`, `arts-and-crafts`, `thinking-out-loud`) keep every subsection
 inline in one `index.html`: a `sections` object of template strings keyed by name, a
 matching `wings` object for what goes in the left box, and `show(key)` swaps
-`#content` and `#wing`. The URL hash picks the section (`/projects/#games`).
-With no hash (or an unknown one) `showLanding()` puts the page's first view back
-(the landing nodes are kept in `landing` at load), so the browser back button from a
-section returns to the landing page.
+`#content` and `#wing`. Every section has a plain address (`/projects/games/`,
+`/projects/kami-hovani/`), no `#` anywhere (dec 2026: linkedin cuts the `#...` off a link).
+`route.js` (`siteRoute(base, ...)`, loaded before the page script) picks the section from the
+address, sets the tab title and fires a `route` event that `nav.js` listens to. Clicks inside
+the same section page swap in place with `history.pushState` (`goRoute()`, called from the
+click handler in `nav.js`), and old `#` links are rewritten to the plain address.
+The plain section address shows the landing view: `showLanding()` puts the page's first view
+back (the landing nodes are kept in `landing` at load).
 
-The landing view of each section page (no hash) shows its subpages as folder cards
+Each address is a real file: `tools/pages.py` copies the section's `index.html` to
+`SECTION/KEY/index.html` for every `/SECTION/KEY/` link in `nav.js`, with its own title and
+share preview tags (name, blurb and cover from `GAMES`; the cover as jpg in
+`projects/covers/share/`). Never edit those copies by hand. After ANY change to a section's
+`index.html` or the menu, and after every `?v=N` bump, run
+`uv run --no-project --with pillow python tools/pages.py` and commit what it made. It skips
+hand-made pages and deletes copies whose menu entry is gone. The section pages have a
+`<base href="/SECTION/">` so `./` paths work from every address; because of it, never
+write `href="#..."` links in them.
+
+The landing view of each section page shows its subpages as folder cards
 (`<div class="folders" data-folders="/projects/">`): `folders()` in `nav.js` fills
 them from that page's `NAV` children, so a new menu entry gets a folder by itself.
 The home page has the same (`data-folders="/"`), made from the top-level entries
@@ -98,9 +112,6 @@ Marita tried and dropped (sep 2026): a stack of coloured library index cards wit
 stepped tabs, old prints and fabric scraps as pictures (kept in
 `~/Documents/folder-pictures`), and a dashed line to an item count and last update
 date. Do not bring those back.
-
-The old separate sub-page files (`arts-and-crafts/clay/index.html` and the like) were
-deleted (sep 2026); their folders only hold the pictures the section pages use.
 
 ## Menu
 
@@ -136,7 +147,7 @@ new-tab links and outside links are left alone.
 `guy.gif` (a walking beet, see-through, trimmed from her download) sits at the right edge
 of the menu box, level with the current page's green pill. `placeGuy()` in `nav.js`
 positions him inside `.side` with his body (63% down the image, below the leaf) on the
-row's vertical middle, and he stays anchored to that row: on hash changes he jumps
+row's vertical middle, and he stays anchored to that row: on section changes he jumps
 straight to the new one (marita did not want him walking up and down), and he hides when
 the current page is folded away. She asked for him, so the old "no animated character" rule does not apply
 to him. The menu tree keeps 30px free on the right for him, and its links are
@@ -145,7 +156,7 @@ pill hugging each line instead of one box stretched to the full width.
 
 ## Adding a game
 
-Every game has its own page at `/projects/#KEY`, built from one entry in the `GAMES`
+Every game has its own page at `/projects/KEY/`, built from one entry in the `GAMES`
 list in `projects/index.html`. The games grid, the game page (content) and the
 "at a glance" fact sheet (wing) are all made from that entry, so there is no html
 to copy.
@@ -153,7 +164,7 @@ to copy.
 1. Add an entry to `GAMES`:
    ```js
    {
-     key: 'my-game',                 // url hash and toys.js key
+     key: 'my-game',                 // address and toys.js key
      jam: true,                      // only for game jam games, listed under "game jams"
      name: 'my game',
      tag: 'mobile game',             // or 'video game'
@@ -187,7 +198,7 @@ to copy.
    (WebGL2, ported from snek-git/quickshell-toys). Existing regimes: Gray-Scott with
    `u_F`/`u_k` (mode 4) and Lenia species (mode 0). Keep them purple: `ink: PLUM,
    ink2: PLUM2`. They pause off-screen and reseed on click.
-3. Add `{ label, href: '/projects/#KEY' }` to the `games` children in `nav.js`, in the
+3. Add `{ label, href: '/projects/KEY/' }` to the `games` children in `nav.js`, in the
    order the grid shows them: personal projects first, then game jams.
 4. Bump `toys.js?v=N` in `projects/index.html` and `nav.js?v=N` in all pages.
 
@@ -221,8 +232,6 @@ the map below 700px); the last one stays open. She dropped the list of points an
 section titles. Pin spots are percent of `elden-ring-study/stormfoot-map.webp`.
 Later parts go in `steps` (`{ name, text }`); "what i learned" (`learned`) is always the last
 thing on the page, keep its text as it is.
-`/projects/elden-ring-study/` is a link page for sharing: linkedin drops the `#...` part of a link, so
-this plain address sends visitors on to the hash and holds the preview picture and text.
 
 Unity web builds play inside the game page instead of a new tab: give the entry
 `embed: { build: './games/NAME/Build/FILEPREFIX', width, height }`. The page then loads the game
@@ -235,7 +244,7 @@ when you leave the page. A plain web page plays the same way with `embed: { page
 it shows in an iframe in the same player box. Pingala uses the Unity build (marita's own; an ascii web version was tried
 in oct 2026 and she went back to the Unity one).
 
-`projects/#other` uses the same card grid as games, built from the `OTHER` list in
+`/projects/other/` uses the same card grid as games, built from the `OTHER` list in
 `projects/index.html` (`{ key, name, tag, blurb, href, cover }`); like the game cards they show a live
 creature (`TOYS[key]` in `toys.js`) and swap to the picture while hovered. Mini me and u
 has two Lenia Orbium gliders (her and felix). Craft mall is the second card (see "Craft mall"). Mini me and u links to its own page `/projects/other/mini-me-and-you/`; its
@@ -324,7 +333,7 @@ live in `site.css` so both pages share them.
 
 ## Creatures in the left box
 
-Only the main pages `projects`, `arts-and-crafts` and `thinking-out-loud` (no hash) show `<canvas class="wing-toy" data-toy="wing-PAGE">`, sized to the box. Each page has
+Only the main pages `projects`, `arts-and-crafts` and `thinking-out-loud` (landing view) show `<canvas class="wing-toy" data-toy="wing-PAGE">`, sized to the box. Each page has
 its own, picked by marita from a numbered grid of every option (`pick-N` in
 `toys.js`; the picker page `lab/creatures.html` was deleted, it is in git history): projects is 11 (pale ripples, Gray-Scott F 0.014 k 0.054),
 though its landing now shows the portfolio box instead. Arts had 9 (rings and curls), replaced
@@ -332,7 +341,7 @@ by its portfolio box in oct 2026, so the arts page no longer loads `toys.js`. Th
 2026): its landing box shows lowercase Armenian letters (FreeMono) popping in and out
 on an invisible 34px grid, about 5% of the cells at once, each for 5 to 10 seconds (some already showing when the page opens), no
 fading (`.letters` and its script in `thinking-out-loud/index.html`). Keep them small (`cols: 220`) and never reuse a game banner's creature. She
-disliked the spinning Gyrorbium in the wings. Subpages (any hash) never
+disliked the spinning Gyrorbium in the wings. Subpages never
 show creatures: `show()` sets the wing to `wings[key]` or empty and drops `.only-toy`
 (which hides the landing box under 700px).
 
@@ -341,7 +350,7 @@ show creatures: `show()` sets the wing to `wings[key]` or empty and drops `.only
 The update log in `index.html` is for new things visitors can look at: a new drawing,
 clay piece, figurine, essay, game or event. Log it in the same change that adds it
 in this exact plain form: `<li><time>mon d, yyyy</time>new 3d model added in <a
-href="/arts-and-crafts/#3d-model-painting">3d-model-painting</a>: ranni the witch</li>`
+href="/arts-and-crafts/3d-model-painting/">3d-model-painting</a>: ranni the witch</li>`
 Every line must say what was added and where it was
 added, with a link to that page. No chatty sentences. Do not log site
 work like layout, menus, fonts, colours, caching or the left-box creatures. It is drawn as a timeline: a dashed
@@ -405,14 +414,14 @@ her plants disagree.
 
 `/projects/other/craft-mall/` is a mockup of marita's craft mall idea (repo
 `karmirarev/craft-mall`): a virtual mall where picked artists show work for a week, then it
-all moves down to the archive. It is a card in `projects/#other` (`OTHER` entry, cover
+all moves down to the archive. It is a card in `/projects/other/` (`OTHER` entry, cover
 `covers/craft-mall.webp` made from the scene itself, creature `TOYS['craft-mall']`: MNCA
 discs, like pick-8) and sits under "other" in the menu; it is not a top-level page any more.
 All of it is in its `index.html`, no images.
 
 - The page is the mall only: the left box and the menu are hidden (`.side` is
   `display: none`, `#menu` stays so `nav.js` still runs for the click sound). One full-window
-  box holds the scene, a top-left panel ("back" pill to `/projects/#other`, title), a
+  box holds the scene, a top-left panel ("back" pill to `/projects/other/`, title), a
   top-right panel (`+`/`-` zoom squares and the sun/moon toggle, moved there from `nav.js`
   on load) and a bottom-left info card that folds with the square `-` (folded under 700px).
 - Look: Floor796 pixel style, structure after marita's references (the isometric
@@ -473,7 +482,7 @@ All of it is in its `index.html`, no images.
   theme switch. Floors and stairs are drawn back to front by x + y + z/4; inside a floor
   `DECOR[key]` has `back()` (wall art, holes), `stuff()` (objects, sorted by `put(key, fn)`),
   `under()` (hanging plants) and `front()`. Every pixel stores its section id (`ids`) for
-  clicks and the green outline. The hash picks a floor or section (`#gallery/photography`).
+  clicks and the green outline. `?room=` picks a floor or section (`?room=gallery/photography`).
 - Never name a global `top`, `screenX`, `screenY` or `find`: they clash with `window` and
   kill the whole script. Keep `data-zoom` only on the zoom buttons (clicks look for it).
 
@@ -482,7 +491,7 @@ All of it is in its `index.html`, no images.
 `/projects/games/train-game/` plays marita's train game (the web version of her Unity
 project, source `~/Projects/train-game/WebPrototype/`) in an iframe from `game/`. Laid out
 like craft mall: no left box or menu, a top panel (back pill, title, controls hint, sun/moon)
-and the game in a 16:9 box. It is a personal project in `GAMES` (moved from `OTHER` dec 2026): its game page `/projects/#train-game` has a "play in browser" button to this page (no `embed`, the player box is portrait and the game is 16:9). Creature `TOYS['train-game']` (Life spaceships).
+and the game in a 16:9 box. It is a personal project in `GAMES` (moved from `OTHER` dec 2026): its game page `/projects/train-game/` has a "play in browser" button to this page (no `embed`, the player box is portrait and the game is 16:9). Creature `TOYS['train-game']` (Life spaceships).
 Never edit `game/` by hand. When she updates the game, run `python3 tools/train-game.py`:
 it rebuilds `game/` from her folder (index.html, the art in her `ART` map, `sfx/`, and root
 files, `art/` files like `lvl2-video.mp4` and `art/` folders like `dragon/` the page names), turns art over 300KB into webp q90 and rewrites `ART` to match

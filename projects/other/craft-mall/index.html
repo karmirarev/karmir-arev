@@ -579,7 +579,7 @@
     <img class="mall-guy" id="guy" src="/guy.gif" alt="">
   </div>
   <div class="panel mall-head">
-    <a class="home" href="/projects/#other">back</a>
+    <a class="home" href="/projects/other/">back</a>
     <button type="button" class="home map-btn" id="mapBtn" hidden>map</button>
     <p class="page-title">craft mall</p>
     <span class="hint">a mockup. drag to move, scroll or pinch to zoom, click a room to go in.</span>
@@ -2282,7 +2282,8 @@
     return b ? f.sections.find(x => x.key === b) || f : f;
   }
   function apply() {
-    const t = lookup(decodeURIComponent(location.hash.slice(1)));
+    if (location.hash) history.replaceState(null, '', location.pathname + '?room=' + location.hash.slice(1));
+    const t = lookup(new URLSearchParams(location.search).get('room') || '');
     if (t && t !== sel) moveBeet(t);
     sel = t;
     const k = keyOf(sel);
@@ -2306,7 +2307,10 @@
     if (!k) {
       history.pushState(null, '', location.pathname);
       apply();
-    } else if (location.hash !== '#' + k) location.hash = k;
+    } else if (new URLSearchParams(location.search).get('room') !== k) {
+      history.pushState(null, '', location.pathname + '?room=' + k);
+      apply();
+    }
     else if (focus) {
       const v = fitIn(focus);
       if (mode === 'room') roomS = v.s;
@@ -2466,7 +2470,7 @@
       zoomTo(from * (b.dataset.zoom === '1' ? 1.5 : 1 / 1.5), view.clientWidth / 2, view.clientHeight / 2);
     } else pick(b.dataset.pick);
   });
-  window.addEventListener('hashchange', apply);
+  window.addEventListener('popstate', apply);
   window.addEventListener('keydown', e => { if (e.key === 'Escape') pieceView.hidden = true; });
   window.addEventListener('resize', () => { s = clampS(s); place(); });
   document.addEventListener('DOMContentLoaded', () => {
@@ -2481,6 +2485,6 @@
   place();
   apply();
 </script>
-<script src="/nav.js?v=84"></script>
+<script src="/nav.js?v=85"></script>
 </body>
 </html>

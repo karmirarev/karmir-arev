@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <base href="/arts-and-crafts/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>arts and crafts - karmirarev</title>
   <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark')document.documentElement.dataset.theme='dark'})()</script>
@@ -362,6 +363,7 @@
   <button type="button" class="lightbox-arrow next" onclick="stepLightbox(1)" hidden>&gt;</button>
 </div>
 
+<script src="/route.js?v=1"></script>
 <script>
   const sections = {
     'drawings': `
@@ -529,13 +531,13 @@
       <div class="story">
         <p class="when">nov 2026</p>
         <p class="page-title">rea festival x rea comics</p>
-        <p>took part in the 2026 rea festival marani comics competition with other amazing artists and got third place! the pages are in <a href="#drawings" onclick="pendingOpen = 'hazel'">drawings</a>.</p>
+        <p>took part in the 2026 rea festival marani comics competition with other amazing artists and got third place! the pages are in <a href="/arts-and-crafts/drawings/" onclick="pendingOpen = 'hazel'">drawings</a>.</p>
         <img class="shot award" src="./thumbs/events/rea-comics-award.webp" data-full="./events-markets-exhibits/rea-comics-award.webp" width="560" height="401" alt="comics award card for hazel against the panel">
       </div>
       <div class="story">
         <p class="when">nov 7, 2026</p>
         <p class="page-title">rea festival x hosq.co</p>
-        <p>worked on a game along with friends for rea festival's opening night. the goal was to interact with the space, so i thought making a <a href="/projects/#train-game">small video game</a> would be the best idea. since there was a huge blank wall with a train prop under it, i decided i could incorporate the train into a video game, and eventually made it about a character who is sitting on the train and controlling her zeppelin to pass through obstacles to join a group of hot air balloons. don't even ask.</p>
+        <p>worked on a game along with friends for rea festival's opening night. the goal was to interact with the space, so i thought making a <a href="/projects/train-game/">small video game</a> would be the best idea. since there was a huge blank wall with a train prop under it, i decided i could incorporate the train into a video game, and eventually made it about a character who is sitting on the train and controlling her zeppelin to pass through obstacles to join a group of hot air balloons. don't even ask.</p>
       </div>
       <div class="story">
         <p class="when">dec 27-28, 2025</p>
@@ -573,18 +575,18 @@
     wing.classList.remove('cites');
   }
 
-  function showFromHash() {
-    closeLightbox();
-    var key = location.hash.slice(1);
-    if (key === 'digital-mixed-media') key = 'drawings';
-    if (sections[key]) show(key);
-    else showLanding();
-    const el = pendingOpen && document.getElementById(pendingOpen);
-    pendingOpen = null;
-    if (el) openLightbox(el);
-  }
-  window.addEventListener('hashchange', showFromHash);
-  showFromHash();
+  siteRoute('/arts-and-crafts/', {
+    has: key => Object.hasOwn(sections, key),
+    show: show,
+    landing: showLanding,
+    old: { 'digital-mixed-media': 'drawings' },
+    after: () => {
+      closeLightbox();
+      const el = pendingOpen && document.getElementById(pendingOpen);
+      pendingOpen = null;
+      if (el) openLightbox(el);
+    }
+  });
 
   function alignEvents() {
     var stories = document.querySelectorAll('#wing .story');
@@ -713,6 +715,6 @@
 </script>
 
 <script src="/arts-and-crafts/zine.js?v=6"></script>
-<script src="/nav.js?v=84"></script>
+<script src="/nav.js?v=85"></script>
 </body>
 </html>

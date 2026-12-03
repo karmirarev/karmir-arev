@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <base href="/thinking-out-loud/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>thinking out loud - karmirarev</title>
   <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark')document.documentElement.dataset.theme='dark'})()</script>
@@ -105,6 +106,7 @@
   <div class="menu" id="menu"></div>
 </div>
 
+<script src="/route.js?v=1"></script>
 <script>
   const sections = {
     'on-art-evolution-ai-and-consciousness': `
@@ -134,15 +136,14 @@
     wing.replaceChildren(...landing.wing);
     wing.classList.add('only-toy');
     wing.classList.remove('cites');
+    document.querySelectorAll('.cite-lines').forEach(l => l.remove());
   }
 
-  function showFromHash() {
-    var key = location.hash.slice(1);
-    if (sections[key]) show(key);
-    else showLanding();
-  }
-  window.addEventListener('hashchange', showFromHash);
-  showFromHash();
+  siteRoute('/thinking-out-loud/', {
+    has: key => Object.hasOwn(sections, key),
+    show: show,
+    landing: showLanding
+  });
 
   function show(section) {
     document.getElementById('content').innerHTML = sections[section];
@@ -193,10 +194,10 @@
   if (document.fonts) document.fonts.ready.then(alignCites);
 </script>
 
-<script src="/nav.js?v=84"></script>
+<script src="/nav.js?v=85"></script>
 <script>
   (function () {
-    const box = document.querySelector('.letters');
+    const box = landing.wing.find(n => n.className === 'letters');
     const ABC = 'աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքօֆ';
     const CELL = 34;
     let cols = 0, rows = 0, lit = new Map();
