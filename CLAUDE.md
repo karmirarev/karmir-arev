@@ -221,6 +221,8 @@ the map below 700px); the last one stays open. She dropped the list of points an
 section titles. Pin spots are percent of `elden-ring-study/stormfoot-map.webp`.
 Later parts go in `steps` (`{ name, text }`); "what i learned" (`learned`) is always the last
 thing on the page, keep its text as it is.
+`/projects/elden-ring-study/` is a link page for sharing: linkedin drops the `#...` part of a link, so
+this plain address sends visitors on to the hash and holds the preview picture and text.
 
 Unity web builds play inside the game page instead of a new tab: give the entry
 `embed: { build: './games/NAME/Build/FILEPREFIX', width, height }`. The page then loads the game
