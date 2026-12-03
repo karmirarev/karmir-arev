@@ -4,6 +4,7 @@
     { label: 'projects', href: '/projects/', color: 'lilac', children: [
       { label: 'games', href: '/projects/#games', children: [
         { label: 'rockbite games', href: '/projects/#rockbite' },
+        { label: 'elden ring level design study', href: '/projects/#elden-ring-study' },
         { label: 'kami hovani', href: '/projects/#kami-hovani' },
         { label: 'pingala', href: '/projects/#pingala' },
         { label: 'train game', href: '/projects/#train-game' },

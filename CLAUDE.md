@@ -213,6 +213,15 @@ or a beat lights both. Beat 16 (the reveal) is green, 17 (the ending) has no pin
 route line uses plain user-unit widths: `vector-effect: non-scaling-stroke` did not draw.
 Only show work that is already live.
 
+The elden ring study (dec 2026, a personal project) has its own map (`noteMap()`):
+marita's own drawing straight on the page (no frame, no fill, dots show through, no route
+line, she removed it). Hovering, tapping or
+focusing a number shows its text in one box in the blank lower right of the map (under
+the map below 700px); the last one stays open. She dropped the list of points and its
+section titles. Pin spots are percent of `elden-ring-study/stormfoot-map.webp`.
+Later parts go in `steps` (`{ name, text }`); "what i learned" (`learned`) is always the last
+thing on the page, keep its text as it is.
+
 Unity web builds play inside the game page instead of a new tab: give the entry
 `embed: { build: './games/NAME/Build/FILEPREFIX', width, height }`. The page then loads the game
 straight away (no play button, no cover) in a portrait player box on the left with the

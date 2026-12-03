@@ -10,7 +10,7 @@
   <style>
     .content {
       position: relative;
-      overflow: hidden;
+      overflow: clip;
     }
     .games {
       margin-top: 16px;
@@ -70,6 +70,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      background: var(--paper);
       visibility: hidden;
     }
     a.game:hover .cover-pic {
@@ -437,6 +438,58 @@
       min-width: 0;
       font-size: 13px;
     }
+    .note-map {
+      display: grid;
+      margin-top: 20px;
+    }
+    .note-map .sub {
+      grid-area: 1 / 1;
+      align-self: start;
+      position: relative;
+      top: 0;
+      width: 100%;
+    }
+    :root[data-theme="dark"] .note-map .sub img {
+      filter: brightness(1.7);
+    }
+    .note-map .sub .pin {
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .notes {
+      position: relative;
+      display: grid;
+      grid-area: 1 / 1;
+      align-items: start;
+      margin-left: 31%;
+      padding-top: 65%;
+      pointer-events: none;
+    }
+    .note {
+      grid-area: 1 / 1;
+      visibility: hidden;
+      padding: 12px 14px;
+      border: 1px solid var(--maroon);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--lilac);
+      background: var(--paper);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .note.on {
+      visibility: visible;
+    }
+    .note b {
+      color: var(--maroon);
+    }
+    @media (max-width: 700px) {
+      .notes {
+        grid-area: 2 / 1;
+        margin: 0;
+        padding-top: 12px;
+      }
+    }
     .beats .act {
       margin: 18px 0 6px;
       color: var(--maroon);
@@ -625,6 +678,46 @@
       tools: []
     },
     {
+      key: 'elden-ring-study',
+      name: 'elden ring level design study',
+      tag: 'level design',
+      cover: './covers/elden-ring-study-v4.webp',
+      blurb: 'taking apart an early dungeon from elden ring before rebuilding it in unreal engine.',
+      about: ['elden ring was one of the first big open world games i played, with no prior experience in games of this sort. it was extremely overwhelming at first, but then it clicked. it is the first game that made me understand the importance of level design, which is why i value it so much and decided to dedicate my time to studying it further.', 'for this study i chose the stormfoot catacombs, a small dungeon from the early game. i will be rebuilding it in unreal engine to learn the engine along the way.', 'the dungeon asks for little equipment, only good timing and use of the surroundings, which makes it a good introduction to using the environment to your advantage.'],
+      did: [],
+      mapNote: 'overall, the level is a great introduction to environment maneuvering, timing and a short puzzle, with some hands-on combat too.',
+      steps: [
+        { name: '2. building the platforms based on the diagram', text: 'in progress' }
+      ],
+      learned: ['everything in this level has a clear answer to the question "why". why is it placed this way? why this many enemies? why is this here? each choice has its own reasoning, and that is what makes elden ring\'s level design so impressive.'],
+      facts: { genre: 'souls-like dungeon', platform: '', engine: 'unreal engine 5', status: 'in progress', year: '2026', role: 'level design' },
+      tools: ['clip studio paint'],
+      links: { play: '', itch: '', store: '', github: '', gdd: '' },
+      shots: [],
+      map: {
+        img: './elden-ring-study/stormfoot-map.webp',
+        width: 2000,
+        height: 1650,
+        alt: 'my drawing of the stormfoot catacombs from above',
+        intro: 'the first step is the diagram the level will be based on. the numbers on the map show the progression through the level. click on them to read my personal analysis of each area.',
+        notes: [
+          [1, 24.80, 65.15, 'the fork', 'the player enters and sees two ways to go. one leads down, the other stays on the same level. going down suggests a bigger commitment, so the level nudges the player to check the room in front first and then head down.'],
+          [2, 28.50, 47.88, 'side room', 'the player collects the root resin and deals with two enemies. the room introduces the kind of enemies found in this dungeon. they hide behind doorways, one of the many ways the game teaches players to be careful.'],
+          [3, 53.25, 64.85, 'locked door', 'no enemies here, only a grave glovewort. the room exists to show the lock that has to be opened to reach the final stage, which gives the player a reason to explore.'],
+          [4, 55.75, 35.15, 'big room', 'further down, to the north, the player is attacked right away and the only way is forward. the rewards sit near the enemies, so they have to be fought for. shots also come from the middle level above, where the player can\'t fight back up close. the area is big enough to maneuver around, but without ranged attacks, the only answer is to move on to the small room.'],
+          [5, 55.75, 9.09, 'small room', 'it takes the player away from the shots, but the enemies from the big room keep following, and now there is fire ahead. the room gives space to breathe or fight: a second chance to deal with them.'],
+          [6, 67.00, 9.21, 'first fire', 'the fire is long enough that the hallway can\'t be entered without good timing. the opening on the right is a place to hide after a mistake. this fire teaches how the trap works, so the player can use it to their advantage at the second one.'],
+          [7, 88.25, 7.58, 'behind the first fire', 'an item draws attention, and hitting the back of the pillar stops the fire. stepping on the pillar on the way back turns it on again, and it shoots the player from behind. it is a nasty trick, but a fair one: if something can be turned off, it can be turned on again. only a very attentive player will see it coming.'],
+          [8, 69.50, 25.76, 'second fire', 'this area seems optional at first. with the same timing, and the small side room as cover, the player gets behind the second fire.'],
+          [9, 71.00, 49.09, 'five enemies', 'an unfair fight that rewards using the environment and what the first fire taught. the player can go back, hide in the small side room in the fire hallway and wait for all five to follow. the fire damages them enough to leave one or two. then the player can return, collect the items, turn off the fire and climb the ladder.'],
+          [10, 31.00, 7.58, 'upper level', 'more enemies and more items further in. at first there seems to be nowhere left to go, but the only opening is the open space, so the player naturally looks down and sees the big space passed before the first fire. the way forward is not obvious at first look, but it is not unclear either.'],
+          [11, 33.75, 19.70, 'lever', 'a well-aimed jump lands on a platform between the upper and lower level. this is where the player finally gets to deal with the enemy that was shooting into the big room. the lever here opens the locked door from the beginning.'],
+          [12, 59.75, 65.45, 'back to the door', 'one more jump down leads back to the locked door. now it is open, and the level has looped back to where it started.'],
+          [13, 86.00, 57.58, 'final boss', 'the player defeats the boss, gets the ashes and leaves the catacombs.']
+        ]
+      }
+    },
+    {
       key: 'kami-hovani',
       name: 'kami hovani',
       tag: 'video game',
@@ -798,7 +891,23 @@
         <div class="play-text">${text}</div>
       </div>` : `
       <div class="hero">${g.video ? `<video src="${g.video}" poster="${g.cover}" width="1280" height="720" autoplay muted loop playsinline></video>` : g.cover ? `<img src="${g.cover}" alt="${g.name}" width="1280" height="720">` : `<canvas data-toy="${g.key}"></canvas>`}</div>
-      ${text}`}
+      ${text}
+      ${g.map ? `
+      <div class="block">
+        <p class="page-title">1. level diagram</p>
+        ${noteMap(g.map)}
+        <p>${g.mapNote}</p>
+      </div>` : ''}
+      ${g.steps ? g.steps.map(s => `
+      <div class="block">
+        <p class="page-title">${s.name}</p>
+        <p>${s.text}</p>
+      </div>`).join('') : ''}
+      ${g.learned ? `
+      <div class="block">
+        <p class="page-title">what i learned</p>
+        ${g.learned.map(t => `<p>${t}</p>`).join('')}
+      </div>` : ''}`}
     `;
   }
 
@@ -834,6 +943,20 @@
           <div class="beats">${m.acts.map(a => `
             <p class="act">${a.name} <span>${a.note}</span></p>
             <ul>${a.beats.map(b => `<li data-beat="${b[0]}"><span class="${pin(b)}">${b[0]}</span><span><b>${b[3]}.</b> ${b[4]}</span></li>`).join('')}</ul>`).join('')}
+          </div>
+        </div>`;
+  }
+
+  function noteMap(m) {
+    return `
+        <p>${m.intro}</p>
+        <div class="note-map">
+          <div class="sub">
+            <img src="${m.img}" width="${m.width}" height="${m.height}" alt="${m.alt}">
+            ${m.notes.map(n => `<button type="button" class="pin" data-note="${n[0]}" aria-label="${n[0]}: ${n[3]}" style="left: ${n[1]}%; top: ${n[2]}%">${n[0]}</button>`).join('')}
+          </div>
+          <div class="notes" aria-live="polite">${m.notes.map(n => `
+            <div class="note" data-note="${n[0]}"><b>${n[0]}. ${n[3]}.</b> ${n[4]}</div>`).join('')}
           </div>
         </div>`;
   }
@@ -1028,6 +1151,10 @@
       el.addEventListener('mouseenter', () => same().forEach(x => x.classList.add('on')));
       el.addEventListener('mouseleave', () => same().forEach(x => x.classList.remove('on')));
     });
+    document.querySelectorAll('.pin[data-note]').forEach(pin => {
+      const open = () => document.querySelectorAll('[data-note]').forEach(el => el.classList.toggle('on', el.dataset.note === pin.dataset.note));
+      ['mouseenter', 'focus', 'click'].forEach(type => pin.addEventListener(type, open));
+    });
     document.querySelectorAll('a.game').forEach(card => {
       const v = card.querySelector('video.cover-pic');
       if (!v) return;
@@ -1049,8 +1176,8 @@
   }
 </script>
 
-<script src="/nav.js?v=82"></script>
-<script src="/toys.js?v=33"></script>
+<script src="/nav.js?v=84"></script>
+<script src="/toys.js?v=34"></script>
 <script>if (window.startToys) window.startToys();</script>
 </body>
 </html>
